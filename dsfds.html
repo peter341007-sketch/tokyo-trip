@@ -1,0 +1,2549 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark-mode">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日本東京 5天4夜完整攻略（3/4 - 3/8）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"PingFang TC"', '"Noto Sans TC"', '"Microsoft JhengHei"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            },
+            colors: {
+              navy: '#1E293B',
+              'navy-light': '#334155',
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <style>
+    :root { --navy: #1E293B; --bg: #F8FAFC; --font-scale: 1; font-size: calc(16px * var(--font-scale, 1)); }
+    body {
+      background-color: var(--bg);
+      color: #0F172A;
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .table-scroll { -webkit-overflow-scrolling: touch; }
+    .tab-panel { animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .chip-active { background-color: #1E293B !important; color: #FFFFFF !important; border-color: #1E293B !important; }
+    body.preview-mode [data-preview-lock="itinerary"],
+    body.preview-mode .itin-edit-ctrl,
+    body.preview-mode #alert-strip,
+    body.preview-mode #export-itinerary-csv,
+    body.preview-mode [data-tab="stats"],
+    body.preview-mode .tab-btn[data-tab="stats"],
+    body.preview-mode #editor-name-btn,
+    body.preview-mode button[onclick="window.print()"],
+    body.preview-mode .places-badge-pill { display: none !important; }
+    body.preview-mode #tab-itinerary > div:first-child { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 0 4px 0 !important; }
+    body.preview-mode #itinerary-sync-status::before { content: "瀏覽模式 · "; color: #475569; }
+    body.preview-mode #itinerary-grid article { border-color: #e2e8f0 !important; box-shadow: none !important; padding: 18px 20px !important; }
+    body.preview-mode #itinerary-grid .itin-slot-box { background: transparent !important; padding: 4px 0 0 0 !important; }
+    body.preview-mode #itinerary-grid .itin-entry-row { border: none; border-bottom: 1px solid #f1f5f9; border-radius: 0; padding: 7px 2px; }
+    body.preview-mode #itinerary-grid .itin-entry-row:last-child { border-bottom: none !important; }
+    body.preview-mode #itinerary-grid .itin-day-footer { display: none !important; }
+
+    /* Editorial Graphite + Warm Amber Dark Theme */
+    :root.dark-mode, body.dark-mode {
+      --bg: #14171D; --surface: #1C2029; --surface-2: #242934; --border: #323846;
+      --text: #F2F4F8; --muted: #A6B0C2; --accent: #E5A93C; color-scheme: dark;
+    }
+    html.dark-mode, html.dark-mode body { background: #14171D !important; color: #F2F4F8 !important; }
+    html.dark-mode header, html.dark-mode header.bg-navy { background: #191D26 !important; border-bottom: 1px solid #2F3645 !important; }
+    html.dark-mode .tab-btn:not(.bg-white) { color: #B4BECE !important; background: transparent !important; }
+    html.dark-mode .tab-btn:not(.bg-white):hover { color: #F2F4F8 !important; background: #252B37 !important; }
+    html.dark-mode .tab-btn.bg-white { background: #E5A93C !important; color: #14171D !important; border: 1px solid #E5A93C !important; font-weight: 700 !important; }
+    html.dark-mode #alert-strip { background: #242018 !important; border-bottom: 1px solid #4A3B22 !important; color: #F6DFB0 !important; }
+    html.dark-mode .bg-white, html.dark-mode article, html.dark-mode form.bg-white,
+    html.dark-mode #identity-modal > div, html.dark-mode #quick-add-modal > div,
+    html.dark-mode #entry-edit-modal > form, html.dark-mode #place-info-modal > div,
+    html.dark-mode #add-day-modal > form, html.dark-mode #font-scale-modal > div {
+      background: #1C2029 !important; border: 1px solid #323846 !important; color: #F2F4F8 !important;
+    }
+    html.dark-mode .bg-navy { background: #242A36 !important; border: 1px solid #3A4254 !important; color: #F2F4F8 !important; }
+    html.dark-mode .bg-slate-50, html.dark-mode .itin-slot-box, html.dark-mode thead tr, html.dark-mode th {
+      background: #232833 !important; border-color: #323846 !important; color: #C7D0DF !important;
+    }
+    html.dark-mode .bg-slate-100 { background: #2A303E !important; border: 1px solid #3A4254 !important; color: #E2E8F0 !important; }
+    html.dark-mode .itin-entry-row { background: #181C24 !important; border: 1px solid #2D3342 !important; }
+    html.dark-mode .itin-entry-row:hover { background: #232936 !important; border-color: #465066 !important; }
+    html.dark-mode input, html.dark-mode select, html.dark-mode textarea {
+      background: #14171D !important; color: #F2F4F8 !important; border-color: #3B4354 !important;
+    }
+    html.dark-mode input:focus, html.dark-mode select:focus, html.dark-mode textarea:focus {
+      outline: none !important; border-color: #E5A93C !important; box-shadow: 0 0 0 2px rgba(229, 169, 60, 0.22) !important;
+    }
+    html.dark-mode .text-navy, html.dark-mode .text-slate-800 { color: #F2F4F8 !important; }
+    html.dark-mode .text-slate-700 { color: #D4DCE8 !important; }
+    html.dark-mode .text-slate-600, html.dark-mode .text-slate-500 { color: #A6B0C2 !important; }
+    html.dark-mode .text-slate-400 { color: #7E889B !important; }
+    html.dark-mode .border-slate-200, html.dark-mode .border-slate-200\/80, html.dark-mode .border-slate-300, html.dark-mode .border-slate-100,
+    html.dark-mode .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #323846 !important; }
+    html.dark-mode tbody tr:hover { background: #242A37 !important; }
+
+    html.dark-mode .chip-btn:not(.chip-active) { background: #1C2029 !important; color: #B4BECE !important; border-color: #323846 !important; }
+    html.dark-mode .chip-active { background: #E5A93C !important; color: #14171D !important; border-color: #E5A93C !important; font-weight: 700 !important; }
+
+    /* Entry type colors */
+    #itinerary-grid .itin-entry-row[data-entry-type="景點"], body.preview-mode #itinerary-grid .itin-entry-row[data-entry-type="景點"] { border-left: 4px solid #10B981 !important; background-color: #ECFDF5 !important; }
+    #itinerary-grid .itin-entry-row[data-entry-type="餐廳"], body.preview-mode #itinerary-grid .itin-entry-row[data-entry-type="餐廳"] { border-left: 4px solid #F59E0B !important; background-color: #FFFBEB !important; }
+    #itinerary-grid .itin-entry-row[data-entry-type="交通"], body.preview-mode #itinerary-grid .itin-entry-row[data-entry-type="交通"] { border-left: 4px solid #0EA5E9 !important; background-color: #F0F9FF !important; }
+    #itinerary-grid .itin-entry-row[data-entry-type="活動"], body.preview-mode #itinerary-grid .itin-entry-row[data-entry-type="活動"] { border-left: 4px solid #8B5CF6 !important; background-color: #F5F3FF !important; }
+    #itinerary-grid .itin-entry-row[data-entry-type="備註"], body.preview-mode #itinerary-grid .itin-entry-row[data-entry-type="備註"] { border-left: 4px solid #F43F5E !important; background-color: #FFF1F2 !important; }
+
+    html.dark-mode #itinerary-grid .itin-entry-row[data-entry-type="景點"] { border-left: 4px solid #10B981 !important; background: #122620 !important; }
+    html.dark-mode #itinerary-grid .itin-entry-row[data-entry-type="餐廳"] { border-left: 4px solid #D97706 !important; background: #261E11 !important; }
+    html.dark-mode #itinerary-grid .itin-entry-row[data-entry-type="交通"] { border-left: 4px solid #2563EB !important; background: #132033 !important; }
+    html.dark-mode #itinerary-grid .itin-entry-row[data-entry-type="活動"] { border-left: 4px solid #8B5CF6 !important; background: #1E172E !important; }
+    html.dark-mode #itinerary-grid .itin-entry-row[data-entry-type="備註"] { border-left: 4px solid #E11D48 !important; background: #29131B !important; }
+
+    html.dark-mode .bg-emerald-50, html.dark-mode .bg-emerald-50\/70, html.dark-mode .bg-emerald-50\/50 { background: #122620 !important; border-color: #1F4D3E !important; }
+    html.dark-mode .bg-emerald-100 { background: #15362B !important; color: #6EE7B7 !important; }
+    html.dark-mode .bg-amber-50, html.dark-mode .bg-amber-50\/70 { background: #261D10 !important; border-color: #5C4318 !important; }
+    html.dark-mode .bg-amber-100 { background: #3B2B12 !important; color: #FCD34D !important; }
+    html.dark-mode .bg-sky-100 { background: #13263F !important; color: #93C5FD !important; }
+    html.dark-mode .bg-violet-100 { background: #281D45 !important; color: #C4B5FD !important; }
+    html.dark-mode .bg-rose-50 { background: #29131B !important; border-color: #5E2135 !important; }
+    html.dark-mode .bg-rose-100 { background: #3F1624 !important; color: #FDA4AF !important; }
+    html.dark-mode .bg-indigo-50 { background: #191E33 !important; border-color: #323C66 !important; }
+    html.dark-mode .bg-indigo-100 { background: #222A4A !important; color: #A5B4FC !important; }
+
+    html.dark-mode .text-emerald-700, html.dark-mode .text-emerald-800, html.dark-mode .text-emerald-900 { color: #6EE7B7 !important; }
+    html.dark-mode .text-amber-700, html.dark-mode .text-amber-800, html.dark-mode .text-amber-900, html.dark-mode .text-amber-950 { color: #FCD34D !important; }
+    html.dark-mode .text-rose-600, html.dark-mode .text-rose-700, html.dark-mode .text-rose-800, html.dark-mode .text-rose-900 { color: #FDA4AF !important; }
+    html.dark-mode .text-indigo-800, html.dark-mode .text-indigo-950 { color: #93C5FD !important; }
+
+    .itin-place-link { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; text-decoration: none; border-radius: 6px; padding: 1px 6px; margin: -1px -6px; transition: background-color 0.15s ease, color 0.15s ease; }
+    .itin-place-link:hover { background-color: rgba(245, 158, 11, 0.16); color: #92400e; }
+    html.dark-mode .itin-place-link:hover { background-color: rgba(251, 191, 36, 0.18); color: #FDE68A; }
+
+    #directory-tbody tr.is-gold-tier { background-color: rgba(245, 158, 11, 0.16) !important; box-shadow: inset 4px 0 0 #D97706; }
+    #directory-tbody tr.is-hidden-gem { box-shadow: inset 4px 0 0 #8B5CF6; }
+    #directory-tbody tr.is-classic-popular { box-shadow: inset 4px 0 0 #F97316; }
+    html.dark-mode #directory-tbody tr.is-gold-tier { background-color: #261D10 !important; box-shadow: inset 4px 0 0 #D97706 !important; }
+    html.dark-mode #directory-tbody tr.is-hidden-gem { background-color: #1E172E !important; box-shadow: inset 4px 0 0 #7C3AED !important; }
+    html.dark-mode #directory-tbody tr.is-classic-popular { background-color: #291A11 !important; box-shadow: inset 4px 0 0 #EA580C !important; }
+
+    /* Unified container drag-and-drop styling */
+    .itin-drag-handle { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; color: #94a3b8; font-size: 13px; line-height: 1; padding: 2px 3px; border-radius: 4px; transition: color 0.15s ease, background-color 0.15s ease; }
+    .itin-drag-handle:hover { color: #334155; background-color: rgba(148, 163, 184, 0.2); }
+    .itin-drag-handle:active { cursor: grabbing; }
+    body.preview-mode .itin-drag-handle { display: none !important; }
+    .itin-entry-row.is-dragging { opacity: 0.35; transform: scale(0.99); }
+    .itin-slot-list { position: relative; padding-top: 2px; padding-bottom: 2px; }
+    .itin-slot-list.is-drag-over { outline: 2px dashed #E5A93C; outline-offset: 4px; border-radius: 10px; background-color: rgba(229, 169, 60, 0.06); }
+    .itin-drop-indicator { position: fixed; height: 3px; border-radius: 999px; background: #E5A93C; box-shadow: 0 0 0 2px rgba(229, 169, 60, 0.25); pointer-events: none; z-index: 9999; display: none; }
+    .itin-drop-indicator::before { content: ""; position: absolute; left: -4px; top: -3px; width: 9px; height: 9px; border-radius: 999px; background: #E5A93C; }
+
+    html.dark-mode #identity-modal, html.dark-mode #quick-add-modal, html.dark-mode #entry-edit-modal, html.dark-mode #place-info-modal, html.dark-mode #add-day-modal, html.dark-mode #font-scale-modal {
+      background: rgba(12, 14, 19, 0.72) !important; backdrop-filter: blur(6px);
+    }
+    input[type="date"] { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; -webkit-appearance: none; appearance: none; }
+    input[type="date"]::-webkit-date-and-time-value { min-width: 0; text-align: left; }
+
+    @media print {
+      header, nav, #alert-strip, .no-print, button, input, select, form { display: none !important; }
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; }
+      .shadow-sm, .shadow-md { box-shadow: none !important; }
+      table { font-size: 11px !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="bg-navy text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 pt-3.5 pb-2.5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+        <h1 class="text-lg sm:text-2xl font-bold tracking-tight">日本東京 5天4夜完整攻略（3/4 - 3/8）</h1>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="places-badge-pill inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-700 text-slate-100 border border-slate-600">
+            離線可用 · <span id="places-total-badge" class="mx-1 font-bold">136</span> 筆東京店家
+          </span>
+          <button type="button" id="preview-mode-btn" aria-pressed="false" class="no-print inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-500/25 hover:bg-sky-500/35 text-sky-100 border border-sky-300/40 transition-colors">
+            👁️ <span id="preview-mode-badge">編輯模式</span>
+          </button>
+          <button type="button" id="editor-name-btn" class="no-print inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 border border-emerald-400/40 transition-colors">
+            👤 <span id="editor-name-badge">點此領取身分</span>
+          </button>
+          <button type="button" id="font-scale-open-btn" class="no-print inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-slate-100 border border-white/20 transition-colors" aria-haspopup="dialog" aria-controls="font-scale-modal">
+            Aa <span id="font-scale-badge" class="text-amber-200">100%</span>
+          </button>
+          <button type="button" id="dark-mode-btn" aria-pressed="false" class="no-print inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-slate-100 border border-white/20 transition-colors">
+            🌙 <span id="dark-mode-badge">淺色</span>
+          </button>
+          <button type="button" onclick="window.print()" class="no-print inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-colors">
+            🖨️ 列印
+          </button>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+        去程：3/4 02:30 → 06:35｜回程：3/8 22:05 → 3/9 01:25
+      </p>
+
+      <nav class="mt-2.5 -mx-4 px-4 overflow-x-auto no-scrollbar flex gap-1.5 pb-1" role="tablist" aria-label="行程功能頁籤">
+        <button data-tab="itinerary" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium transition-all bg-white text-navy shadow-sm">🗓️ 行程總覽</button>
+        <button data-tab="directory" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:bg-slate-800 hover:text-white">🍜 美食與網球店</button>
+        <button data-tab="tennis" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:bg-slate-800 hover:text-white">🎾 網球專區</button>
+        <button data-tab="tea" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:bg-slate-800 hover:text-white">🍵 茶道專區</button>
+        <button data-tab="checklist" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:bg-slate-800 hover:text-white">✅ 行前 Checklist</button>
+        <button data-tab="expenses" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:bg-slate-800 hover:text-white">💰 花費記帳表</button>
+        <button data-tab="stats" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:bg-slate-800 hover:text-white">📊 分類統計摘要</button>
+        <button data-tab="emergency" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-300 hover:bg-slate-800 hover:text-white">🚨 緊急專區</button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="alert-strip" class="bg-amber-50 border-b border-amber-200 text-amber-950">
+    <div class="max-w-6xl mx-auto px-4 py-2 text-xs sm:text-sm flex flex-wrap items-center gap-x-4 gap-y-1">
+      <span class="font-semibold text-navy">⛷️ 3/5 - 3/6 滑雪日：記得確認雪場交通與雪具租借</span>
+      <span class="font-semibold text-rose-700">🎤 3/7 演唱會：提前確認入場券與開場時間</span>
+      <span class="font-semibold text-sky-900">✈️ 去程 3/4 02:30 → 06:35｜回程 3/8 22:05 → 3/9 01:25</span>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-navy text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg border border-slate-700"></div>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 space-y-5">
+
+    <!-- ================= 頁籤 1: 行程總覽 ================= -->
+    <section id="tab-itinerary" class="tab-panel space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <span id="itinerary-sync-status">本機快取模式（填入 GAS_API 後自動同步）</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="reload-itinerary-btn" class="px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 font-medium">重新同步 Sheet</button>
+          <button type="button" id="export-itinerary-csv" class="px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 font-medium">匯出 CSV</button>
+        </div>
+      </div>
+      <div id="itinerary-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="add-day-footer" data-preview-lock="itinerary" class="pt-1">
+        <button type="button" id="open-add-day-btn" class="w-full py-3.5 rounded-2xl border-2 border-dashed border-slate-300 hover:border-amber-400 hover:bg-amber-50/40 text-slate-600 hover:text-navy font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+          <span>＋ 加一天</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= 頁籤 2: 美食與網球店 ================= -->
+    <section id="tab-directory" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <div class="flex flex-wrap gap-1.5" id="quick-chips">
+          <button type="button" data-chip="ALL" class="chip-btn chip-active px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300">全部</button>
+          <button type="button" data-chip="MAIN_ROUTE" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300">只看主線 (排除繞道)</button>
+          <button type="button" data-chip="TENNIS" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300">只看網球店 (21)</button>
+          <button type="button" data-chip="BOOKING" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300">需訂位</button>
+          <button type="button" data-chip="CASH" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300">現金限定</button>
+          <button type="button" data-chip="NEAR" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300">📍 行程附近</button>
+          <button type="button" data-chip="FAR" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300">🗺️ 非行程附近</button>
+          <button type="button" data-chip="STARRED" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300">已收藏 (★)</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label for="search-input" class="block text-xs font-medium text-slate-500 mb-1">關鍵字搜尋</label>
+            <input id="search-input" type="text" placeholder="店名、區域、招牌、備註..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300" />
+          </div>
+          <div>
+            <label for="filter-category" class="block text-xs font-medium text-slate-500 mb-1">分類</label>
+            <select id="filter-category" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white">
+              <option value="ALL">全部分類</option>
+              <option value="正餐">正餐</option>
+              <option value="小吃">小吃</option>
+              <option value="咖啡廳">咖啡廳</option>
+              <option value="甜點伴手禮">甜點伴手禮</option>
+              <option value="酒吧/餐酒館">酒吧/餐酒館</option>
+              <option value="網球裝備/用品店">網球裝備/用品店</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-proximity" class="block text-xs font-medium text-slate-500 mb-1">與行程距離</label>
+            <select id="filter-proximity" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white">
+              <option value="ALL">全部（附近＋需繞道）</option>
+              <option value="行程附近">📍 行程附近</option>
+              <option value="非行程附近">🗺️ 非行程附近</option>
+              <option value="非主線/需繞道">⚠️ 非主線/需繞道</option>
+            </select>
+          </div>
+          <div class="flex flex-col justify-end">
+            <div class="flex rounded-xl border border-slate-300 overflow-hidden bg-slate-50">
+              <button type="button" id="view-table-btn" class="flex-1 py-2 text-xs font-semibold bg-navy text-white transition-colors">📋 表格檢視</button>
+              <button type="button" id="view-card-btn" class="flex-1 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors">🃏 卡片檢視</button>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <span id="directory-count"></span>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 ring-1 ring-amber-600"></span> 💎 穩健首選（調整評分≥4.25 且 可靠度≥55%）</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span> ⚡ 潛力／小眾好店</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span> 🔥 人氣老店</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="directory-table-wrap" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full text-left border-collapse min-w-[1040px]">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                <th class="py-3 px-2.5 text-center w-11">收藏</th>
+                <th class="py-3 px-3">分類 / 標籤</th>
+                <th class="py-3 px-3">店名 / 位置 / 價格</th>
+                <th class="py-3 px-2.5 cursor-pointer hover:bg-slate-100 select-none text-right" data-sort="rating">星等</th>
+                <th class="py-3 px-2.5 cursor-pointer hover:bg-slate-100 select-none text-right" data-sort="reviews">評論</th>
+                <th class="py-3 px-2.5 cursor-pointer hover:bg-slate-100 select-none text-right" data-sort="adjRating">調整評分</th>
+                <th class="py-3 px-2.5 cursor-pointer hover:bg-slate-100 select-none text-right" data-sort="reliability">可靠度</th>
+                <th class="py-3 px-3 text-center">身分評分</th>
+                <th class="py-3 px-3">招牌 / 營業 / 訂位</th>
+                <th class="py-3 px-3 text-center">操作</th>
+              </tr>
+            </thead>
+            <tbody id="directory-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="directory-card-wrap" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- ================= 頁籤 3: 網球專區 ================= -->
+    <section id="tab-tennis" class="tab-panel hidden space-y-4">
+      <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-sm text-indigo-950">
+        <strong class="font-semibold">🎾 東京網球裝備與球拍專區（21 間）：</strong>
+        澀谷/新宿集中了 <strong>Windsor Racket Shop</strong>、<strong>Tennis Support Center（中古拍神店）</strong>、<strong>Alpen Tokyo</strong> 與 <strong>Kith Tokyo</strong>；若想找更多中古拍或滑雪裝備順路，也可逛三鷹或御茶ノ水運動街。
+      </div>
+      <div id="tennis-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ================= 頁籤 4: 茶道專區 ================= -->
+    <section id="tab-tea" class="tab-panel hidden space-y-4">
+      <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-sm text-emerald-950">
+        <strong class="font-semibold">🍵 東京茶道體驗專區（6 間精選）：</strong>
+        建議提前線上預約英文／中文場次（體驗時間約 45～90 分鐘），穿著方便盤腿或跪坐的衣物（部分店家提供襪子或椅子座位）。價格與營業資訊為大約參考，出發前請以官網最新公告為準。
+      </div>
+      <div id="tea-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ================= 頁籤 5: 行前 Checklist ================= -->
+    <section id="tab-checklist" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div>
+            <h2 class="text-base font-bold text-navy">共用行前 Checklist</h2>
+            <p class="text-xs text-slate-500">資料同步至 Google Sheet（分頁：Checklist）；所有開啟此頁的人都能看到最新清單與勾選狀態。</p>
+          </div>
+          <span id="checklist-percent" class="text-lg font-bold text-navy">0%</span>
+        </div>
+        <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+          <div id="checklist-bar" class="bg-emerald-500 h-3 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span id="checklist-count" class="text-slate-600 font-medium">已完成 0 / 40 項</span>
+          <span id="checklist-sync-status" class="text-slate-500">本機模式</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="apply-compact-checklist" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 hover:bg-amber-100 text-amber-800 font-medium">套用精簡版清單</button>
+            <button type="button" id="reload-checklist-btn" class="px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium">重新同步 Sheet</button>
+            <button type="button" id="export-checklist-csv" class="px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium">匯出 CSV</button>
+            <button type="button" id="export-checklist-json" class="px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium">匯出 JSON</button>
+          </div>
+        </div>
+      </div>
+      <form id="checklist-add-form" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] gap-2">
+        <input id="checklist-category" type="text" maxlength="30" placeholder="分類（證件與入境／滑雪與裝備）" class="min-w-0 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        <input id="checklist-label" type="text" maxlength="160" required placeholder="輸入要新增的待辦事項…" class="min-w-0 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-navy text-white text-sm font-semibold hover:opacity-90">＋ 新增項目</button>
+      </form>
+      <div id="checklist-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- ================= 頁籤 6: 花費記帳表（完整還原結算、轉帳建議、比例/自訂分攤） ================= -->
+    <section id="tab-expenses" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-emerald-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-navy">👥 共用花費與分帳</h2>
+            <p class="text-xs text-slate-500 mt-1">支援多人共用、即時計算結算與轉帳建議；支援均分、比例分攤及自訂金額。</p>
+          </div>
+          <span id="shared-expense-status" class="text-xs text-slate-500">本機模式</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <div class="rounded-xl bg-slate-50 p-3"><div class="text-[11px] text-slate-500">日幣支出總額</div><div id="shared-total-jpy" class="text-lg font-bold text-navy mt-1">¥ 0</div></div>
+          <div class="rounded-xl bg-slate-50 p-3"><div class="text-[11px] text-slate-500">台幣支出總額</div><div id="shared-total-twd" class="text-lg font-bold text-navy mt-1">NT$ 0</div></div>
+          <div class="rounded-xl bg-slate-50 p-3"><div class="text-[11px] text-slate-500">支出筆數</div><div id="shared-expense-count" class="text-lg font-bold text-navy mt-1">0</div></div>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-3 space-y-2">
+          <label for="shared-people-input" class="block text-xs font-semibold text-slate-700">旅伴成員名單（以逗號分隔，可自由增減人數）</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="shared-people-input" value="" placeholder="輸入旅伴名稱，以逗號分隔（可自由新增人數）" class="min-w-0 flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm"/>
+            <button id="save-shared-people" type="button" class="px-3 py-2 rounded-xl bg-slate-100 border border-slate-300 text-sm font-medium">儲存成員</button>
+          </div>
+        </div>
+        <form id="shared-expense-form" class="rounded-xl bg-slate-50 p-3 space-y-3">
+          <h3 class="text-sm font-bold text-navy">＋ 新增共同支出</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-6 gap-2.5 sm:gap-2">
+            <div class="min-w-0"><label class="block text-[11px] text-slate-500 mb-1">日期</label><input id="shared-date" type="date" required class="block w-full min-w-0 max-w-full px-2 py-2 text-sm rounded-lg border border-slate-300 bg-white overflow-hidden"/></div>
+            <div class="min-w-0"><label class="block text-[11px] text-slate-500 mb-1">分類</label><select id="shared-category" class="w-full min-w-0 px-2 py-2 text-sm rounded-lg border border-slate-300 bg-white"><option>餐飲</option><option>交通</option><option>滑雪</option><option>演唱會</option><option>茶道</option><option>住宿</option><option>購物</option><option>其他</option></select></div>
+            <div class="sm:col-span-2 min-w-0"><label class="block text-[11px] text-slate-500 mb-1">項目</label><input id="shared-item" required maxlength="100" placeholder="例如：四人晚餐、計程車、雪票" class="w-full min-w-0 px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white"/></div>
+            <div class="min-w-0"><label class="block text-[11px] text-slate-500 mb-1">金額</label><input id="shared-amount" type="number" min="0.01" step="0.01" required placeholder="0" class="w-full min-w-0 px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white"/></div>
+            <div class="min-w-0"><label class="block text-[11px] text-slate-500 mb-1">幣別</label><select id="shared-currency" class="w-full min-w-0 px-2 py-2 text-sm rounded-lg border border-slate-300 bg-white"><option value="JPY">JPY</option><option value="TWD">TWD</option></select></div>
+            <div class="sm:col-span-2 min-w-0"><label class="block text-[11px] text-slate-500 mb-1">付款人（先墊款的人）</label><select id="shared-payer" required class="w-full min-w-0 px-2 py-2 text-sm rounded-lg border border-slate-300 bg-white"></select></div>
+            <div class="sm:col-span-3 min-w-0"><label class="block text-[11px] text-slate-500 mb-1">分攤方式</label><select id="shared-split-mode" class="w-full min-w-0 px-2 py-2 text-sm rounded-lg border border-slate-300 bg-white"><option value="equal">均分</option><option value="ratio">比例分攤（百分比）</option><option value="amount">自訂每人金額</option></select></div>
+          </div>
+          <div id="shared-split-editor" class="rounded-lg border border-slate-200 bg-white p-3 space-y-2">
+            <div class="text-[11px] font-semibold text-slate-600">分攤明細</div>
+            <div id="shared-split-rows" class="space-y-2"></div>
+            <div id="shared-split-hint" class="text-[11px] text-slate-500">勾選要參與分攤的人員後平均分攤。</div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-500">付款人與實際分攤者可不同；系統會依負擔金額結算。</span>
+            <button id="shared-expense-submit" type="submit" class="px-4 py-2 rounded-xl bg-navy text-white text-sm font-semibold">新增共用支出</button>
+          </div>
+        </form>
+        <div class="space-y-2">
+          <h3 class="text-sm font-bold text-navy">每人結算（日幣、台幣分開計算，不換匯）</h3>
+          <div id="shared-settlement" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          <div id="shared-transfers" class="rounded-xl bg-emerald-50 border border-emerald-100 p-3 text-sm text-emerald-900">尚無待結算資料</div>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full min-w-[760px] text-left text-sm">
+            <thead class="bg-slate-50 text-xs text-slate-600">
+              <tr><th class="p-3">日期</th><th class="p-3">項目</th><th class="p-3">金額</th><th class="p-3">付款人</th><th class="p-3">分攤對象</th><th class="p-3">操作</th></tr>
+            </thead>
+            <tbody id="shared-expense-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div data-preview-lock="itinerary" class="text-xs text-slate-500">以下為「個人花費記帳」，保留在本機，不會自動混入共用分帳。</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl border border-amber-200 shadow-sm p-4">
+          <label for="exchange-rate" class="block text-xs font-semibold text-amber-800 mb-1">匯率（1 JPY = ? TWD）</label>
+          <input id="exchange-rate" type="number" step="0.001" min="0.01" value="0.215" class="w-full px-3 py-1.5 text-lg font-bold text-navy bg-amber-50 rounded-xl border border-amber-300" />
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col justify-center">
+          <span class="text-xs font-medium text-slate-500">總花費（JPY / TWD）</span>
+          <span id="total-jpy" class="text-xl font-bold text-navy mt-0.5">¥ 0</span>
+          <span id="total-twd" class="text-xs text-slate-500">NT$ 0</span>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col justify-center">
+          <span class="text-xs font-medium text-slate-500">現金小計</span>
+          <span id="sub-cash" class="text-xl font-bold text-amber-700 mt-0.5">¥ 0</span>
+        </div>
+        <div class="bg-navy rounded-2xl shadow-sm p-4 text-white flex flex-col justify-center">
+          <span class="text-xs font-medium text-slate-300">Suica / 信用卡小計</span>
+          <span id="sub-noncash" class="text-xl font-bold mt-0.5">¥ 0</span>
+        </div>
+      </div>
+
+      <form id="expense-form" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-navy">＋ 新增花費紀錄</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button type="button" id="export-exp-csv" class="px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium">匯出 CSV</button>
+            <button type="button" id="export-exp-json" class="px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium">備份 JSON</button>
+            <label class="px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium cursor-pointer">
+              還原 JSON <input type="file" id="import-exp-json" accept="application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5">
+          <div><label class="block text-[11px] font-medium text-slate-500 mb-1">日期</label><select id="exp-date" class="w-full px-2.5 py-2 text-sm rounded-xl border border-slate-300 bg-white"><option value="03/04">3/4 (市區)</option><option value="03/05">3/5 (滑雪)</option><option value="03/06">3/6 (滑雪)</option><option value="03/07">3/7 (演唱會)</option><option value="03/08">3/8 (市區)</option></select></div>
+          <div><label class="block text-[11px] font-medium text-slate-500 mb-1">分類</label><select id="exp-cat" class="w-full px-2.5 py-2 text-sm rounded-xl border border-slate-300 bg-white"><option value="餐飲">餐飲</option><option value="交通">交通</option><option value="滑雪">滑雪</option><option value="演唱會/周邊">演唱會/周邊</option><option value="網球裝備">網球裝備</option><option value="茶道">茶道</option><option value="購物/伴手禮">購物/伴手禮</option><option value="其他">其他</option></select></div>
+          <div class="col-span-2"><label class="block text-[11px] font-medium text-slate-500 mb-1">品項說明</label><input id="exp-desc" type="text" required placeholder="例如：一蘭拉麵、雪具租借" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300" /></div>
+          <div><label class="block text-[11px] font-medium text-slate-500 mb-1">付款方式</label><select id="exp-pay" class="w-full px-2.5 py-2 text-sm rounded-xl border border-slate-300 bg-white"><option value="現金">現金</option><option value="Suica/IC">Suica/IC</option><option value="信用卡">信用卡</option></select></div>
+          <div><label class="block text-[11px] font-medium text-slate-500 mb-1">日幣 (JPY)</label><input id="exp-jpy" type="number" step="1" min="0" required placeholder="0" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300" /></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex gap-1.5 text-xs" id="pay-filter-bar">
+            <button type="button" data-pay="ALL" class="pay-btn chip-active px-2.5 py-1 rounded-full border border-slate-300">全部</button>
+            <button type="button" data-pay="現金" class="pay-btn px-2.5 py-1 rounded-full border border-slate-300 bg-white text-slate-700">現金</button>
+            <button type="button" data-pay="Suica/IC" class="pay-btn px-2.5 py-1 rounded-full border border-slate-300 bg-white text-slate-700">Suica/IC</button>
+            <button type="button" data-pay="信用卡" class="pay-btn px-2.5 py-1 rounded-full border border-slate-300 bg-white text-slate-700">信用卡</button>
+          </div>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-navy text-white text-sm font-medium hover:bg-navy-light transition-colors">新增紀錄</button>
+        </div>
+      </form>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full text-left border-collapse min-w-[620px]">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+                <th class="py-3 px-4">日期</th><th class="py-3 px-4">分類</th><th class="py-3 px-4">品項說明</th><th class="py-3 px-4">付款</th><th class="py-3 px-4 text-right">日幣 (JPY)</th><th class="py-3 px-4 text-right">折合台幣 (TWD)</th><th class="py-3 px-4 text-center">刪除</th>
+              </tr>
+            </thead>
+            <tbody id="expense-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 頁籤 7: 分類統計摘要 ================= -->
+    <section id="tab-stats" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="stats-cards"></div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+        <div>
+          <h2 class="text-base font-bold text-navy">各分類店家數量分布（純 SVG 離線圖表）</h2>
+          <p class="text-xs text-slate-500">依內建之 136 筆東京店家資料即時計算</p>
+        </div>
+        <div id="stats-svg-wrap" class="w-full overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- ================= 頁籤 8: 緊急專區（完整還原緊急聯絡人新增/刪除） ================= -->
+    <section id="tab-emergency" class="tab-panel hidden space-y-4">
+      <div class="rounded-2xl border-2 border-rose-300 bg-rose-50 p-4 sm:p-5">
+        <div class="flex items-start gap-3">
+          <div class="text-3xl">🚨</div>
+          <div>
+            <h2 class="text-lg font-bold text-rose-900">日本緊急救援中心</h2>
+            <p class="mt-1 text-sm text-rose-800">遇緊急事故、火警或需要救護車（含滑雪場外緊急狀況），請直接撥打 <strong>110</strong>（警察）或 <strong>119</strong>（消防／救護）。不要只依賴網頁或網路。</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <h3 class="font-bold text-navy">🇯🇵 日本當地重要電話</h3>
+          <div class="space-y-2 text-sm">
+            <div class="flex items-center justify-between rounded-xl bg-rose-50 p-3"><span>警察局</span><strong class="text-xl text-rose-800">110</strong></div>
+            <div class="flex items-center justify-between rounded-xl bg-rose-50 p-3"><span>火警／救護車</span><strong class="text-xl text-rose-800">119</strong></div>
+            <div class="flex items-center justify-between rounded-xl border border-slate-200 p-3"><span>JNTO 24小時旅客熱線</span><strong class="text-navy">050-3816-2787</strong></div>
+            <div class="flex items-center justify-between rounded-xl border border-slate-200 p-3"><span>東京醫療就醫諮詢（#7119）</span><strong class="text-navy">03-3212-2323</strong></div>
+            <div class="flex items-center justify-between rounded-xl border border-slate-200 p-3"><span>外務省/遊客協助（中文）</span><strong class="text-navy">0570-000-911</strong></div>
+          </div>
+        </article>
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <h3 class="font-bold text-navy">🇹🇼 台灣旅客急難協助</h3>
+          <div class="rounded-xl border border-rose-200 bg-rose-50 p-3">
+            <div class="text-sm font-semibold text-rose-900">台北駐日經濟文化代表處（東京）急難救助</div>
+            <div class="mt-2 text-lg font-extrabold text-rose-900">080-1009-7179</div>
+            <div class="mt-1 text-sm font-semibold text-rose-900">備用：080-1009-7442</div>
+          </div>
+          <p class="text-xs text-slate-500">地址：東京都港區白金台 5-20-2。</p>
+        </article>
+      </div>
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <h3 class="font-bold text-navy">👥 旅伴與台灣緊急聯絡人（本機儲存）</h3>
+        <div id="emergency-contacts" class="space-y-2"></div>
+        <form id="emergency-contact-form" class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2">
+          <input id="emergency-contact-name" maxlength="40" required placeholder="姓名／關係" class="min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-sm">
+          <input id="emergency-contact-phone" maxlength="30" required type="tel" placeholder="電話（含國碼）" class="min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-sm">
+          <button class="rounded-xl bg-navy px-4 py-2 text-sm font-semibold text-white" type="submit">＋ 新增</button>
+        </form>
+      </article>
+    </section>
+
+  </main>
+
+  <script>
+    const GAS_API = 'https://script.google.com/macros/s/AKfycbzJ8WXqVYaCG8rtXfTO95EH2ppVRlc_c2CjjMFyz-Gch18YUDfXEtwcfpM8z9YnXpd-xw/exec';
+    const RAW_PLACES = [["正餐", "一蘭拉麵（澀谷/新宿）", "3/4・3/8 市區", 4.2, 12500, "新宿/澀谷", "$$", "天然豚骨拉麵、個人隔間", "無固定休", "免訂/現場", false], ["正餐", "阿夫利 AFURI（原宿/惠比壽）", "3/4・3/8 市區", 4.1, 4200, "原宿/惠比壽", "$$", "柚子鹽拉麵、叉燒飯", "無固定休", "免訂/現場", false], ["正餐", "無敵家（池袋）", "3/4・3/8 市區", 4.2, 8900, "池袋", "$$", "濃厚豚骨拉麵、角煮", "無固定休", "現場排隊", true], ["正餐", "風雲兒（新宿）", "3/4・3/8 市區", 4.4, 6100, "新宿", "$$", "超濃厚雞白湯魚介沾麵", "週日休", "現場排隊", true], ["正餐", "篝 Kagari（銀座本店）", "3/4・3/8 市區", 4.3, 4800, "銀座", "$$", "松露雞白湯SOBA", "無固定休", "現場排隊", false], ["正餐", "入鹿 TOKYO（六本木）", "3/4・3/8 市區", 4.4, 2900, "六本木", "$$", "米其林必比登牛肝菌醬油拉麵", "週一休", "現場排隊", false], ["正餐", "麵屋武藏（新宿總本店）", "3/4・3/8 市區", 4.1, 5400, "新宿", "$$", "雙湯頭沾麵、厚切角煮", "無固定休", "免訂/現場", false], ["正餐", "六厘舍（東京車站拉麵街）", "3/4・3/8 市區", 4.2, 7200, "東京車站", "$$", "超人氣濃厚魚介沾麵", "無固定休", "現場排隊", false], ["正餐", "金色不如歸（新宿御苑）", "3/4・3/8 市區", 4.3, 3100, "新宿御苑", "$$", "米其林一星蛤蜊真鯛鹽拉麵", "週六日休", "需抽整理券", false], ["正餐", "鴨 to 蔥（上野御徒町）", "3/4・3/8 市區", 4.3, 4600, "上野", "$$", "鴨肉湯底、自選兩種蔥", "無固定休", "現場排隊", false], ["正餐", "麵散 Menchirashi（原宿）", "3/4・3/8 市區", 4.3, 3200, "原宿/表參道", "$$", "卡邦尼培根奶油烏龍麵", "週二休", "現場排隊", false], ["正餐", "うどん 慎 Udon Shin（新宿）", "3/4・3/8 市區", 4.4, 4900, "新宿/代代木", "$$", "現切現煮天婦羅烏龍麵", "無固定休", "需抽整理券", false], ["正餐", "五代目 花山うどん（銀座）", "3/4・3/8 市區", 4.3, 3800, "銀座", "$$", "超寬鬼紐川烏龍麵", "無固定休", "現場排隊", false], ["正餐", "叙々苑（新宿/銀座）", "3/4・3/8 市區", 4.3, 2800, "新宿/銀座", "$$$", "高品質燒肉、午間套餐超值", "無固定休", "建議預約", false], ["正餐", "六歌仙（新宿）", "3/4・3/8 市區", 4.3, 3100, "新宿", "$$$", "和牛燒肉吃到飽、帝王蟹", "無固定休", "建議預約", false], ["正餐", "今半（淺草/人形町）", "3/4・3/8 市區", 4.4, 3400, "淺草/人形町", "$$$", "百年老店壽喜燒、黑毛和牛", "無固定休", "建議預約", false], ["正餐", "燒肉房家（上野/日暮里）", "3/4・3/8 市區", 4.2, 2100, "上野", "$$", "A5黑毛和牛一頭買、盛岡冷麵", "無固定休", "建議預約", false], ["正餐", "燒肉 うしごろ Ushigoro（銀座/西麻布）", "3/4・3/8 市區", 4.5, 2400, "銀座/西麻布", "$$$", "頂級A5和牛燒肉、生牛肉塔", "無固定休", "建議預約", false], ["正餐", "燒肉 よろにく Yoroniku（南青山）", "3/4・3/8 市區", 4.5, 1900, "南青山/表參道", "$$$", "預約困難燒肉名店、專人代烤", "無固定休", "建議預約", false], ["正餐", "挽肉と米（澀谷/吉祥寺）", "3/4・3/8 市區", 4.5, 3300, "澀谷", "$$", "炭火現烤漢堡排、羽釜白飯", "週三休", "需線上預約/排隊", false], ["正餐", "炸牛排 もと村（新宿/澀谷）", "3/4・3/8 市區", 4.5, 6800, "新宿/澀谷", "$$", "石板現煎炸牛排、山藥泥飯", "無固定休", "現場排隊", false], ["正餐", "とんかつ 檍 Aoki（銀座/蒲田）", "3/4・3/8 市區", 4.3, 2700, "銀座/新橋", "$$", "林SPF豚厚切炸豬排、岩鹽", "週日休", "現場排隊", true], ["正餐", "成藏 Narikura（南阿佐谷）", "彈性(需繞道)", 4.6, 1500, "南阿佐谷", "$$$", "⚠️ 需小繞道 · 日本第一低溫白炸豬排", "週四/日休", "需線上預約", false], ["正餐", "まい泉 Maisen（表參道本店）", "3/4・3/8 市區", 4.2, 3900, "表參道", "$$", "用筷子就能夾斷的黑豚炸豬排", "無固定休", "免訂/現場", false], ["正餐", "利久牛舌（東京車站/澀谷）", "3/4・3/8 市區", 4.1, 2600, "東京車站/澀谷", "$$", "仙台厚切炭烤牛舌定食", "無固定休", "免訂/現場", false], ["正餐", "ねぎし Negishi 牛舌（新宿/澀谷）", "3/4・3/8 市區", 4.2, 3400, "新宿/澀谷", "$$", "平價高CP值牛舌山藥泥飯", "無固定休", "免訂/現場", false], ["正餐", "鳥貴族（市區各分店）", "3/4・3/8 市區", 4.0, 2200, "新宿/澀谷/池袋", "$", "均一價平價居酒屋串燒", "無固定休", "免訂/現場", false], ["正餐", "思出橫丁 鳥園/串燒（新宿）", "3/4・3/8 市區", 4.0, 3100, "新宿", "$", "昭和懷舊風炭火串燒巷", "各店不同", "免訂/現場", true], ["正餐", "根室花丸（銀座/東京車站）", "3/4・3/8 市區", 4.2, 5200, "銀座/東京車站", "$$", "北海道迴轉壽司、干貝/鮭魚卵", "無固定休", "現場抽號碼牌", false], ["正餐", "梅丘壽司の美登利（澀谷/銀座）", "3/4・3/8 市區", 4.1, 4600, "澀谷/銀座", "$$", "高CP值握壽司套餐", "無固定休", "現場抽號碼牌", false], ["正餐", "TORITON トリトン（池袋/晴空塔）", "3/4・3/8 市區", 4.3, 4100, "池袋/晴空塔", "$$", "北海道人氣迴轉壽司", "無固定休", "現場抽號碼牌", false], ["正餐", "立ち食い寿司 魚がし日本一（新宿/澀谷）", "3/4・3/8 市區", 4.1, 1800, "新宿/澀谷", "$", "立食現捏平價壽司", "無固定休", "免訂/現場", false], ["正餐", "築地虎杖 / 場外市場海鮮丼", "3/4・3/8 市區", 4.0, 3900, "築地", "$$", "海膽丼、綜合海鮮丼", "週三/日部分店休", "免訂/現場", true], ["正餐", "つじ半 Tsujihan（日本橋/神樂坂）", "3/4・3/8 市區", 4.4, 5600, "日本橋/東京車站", "$$", "海鮮珠寶盒丼飯、最後加鯛魚高湯", "無固定休", "現場排隊", true], ["正餐", "天丼 金子半之助（日本橋本店）", "3/4・3/8 市區", 4.3, 4800, "日本橋", "$$", "江戶前豪邁穴子炸天婦羅丼", "無固定休", "現場排隊", false], ["正餐", "鰻魚 いろ葉/うな鐵（淺草/澀谷）", "3/4・3/8 市區", 4.2, 1900, "淺草/澀谷", "$$", "炭烤鰻魚飯、串燒", "無固定休", "建議預約", false], ["正餐", "尾花 Obana（南千住）", "彈性(需繞道)", 4.4, 1700, "南千住", "$$$", "⚠️ 需小繞道 · 米其林鰻魚飯名店", "週一/二休", "現場排隊", true], ["正餐", "神田まつや（神田）", "3/4・3/8 市區", 4.3, 2300, "神田/秋葉原", "$$", "百年傳統江戶手打蕎麥麵", "週日休", "免訂/現場", true], ["正餐", "文字燒 もんじゃ 近どう（月島）", "彈性(需繞道)", 4.2, 2100, "月島", "$$", "⚠️ 需小繞道 · 明太子麻糬起司文字燒", "無固定休", "免訂/現場", false], ["正餐", "薩莉亞 / 松屋 / 吉野家（宵夜備案）", "3/4・3/8 市區", 3.9, 1500, "市區各處", "$", "深夜/趕時間平價快速解決", "無固定休", "免訂/現場", false], ["正餐", "湯澤/雪場 越後蕎麥麵（中野屋）", "3/5・3/6 滑雪", 4.2, 1800, "越後湯澤/雪場", "$$", "片木盒蕎麥麵（Hegi Soba）、天婦羅", "週四休（需確認）", "免訂/現場", false], ["正餐", "爆彈飯糰 雪ん洞（越後湯澤站）", "3/5・3/6 滑雪", 4.3, 2200, "越後湯澤站", "$", "新潟魚沼產越光米巨大飯糰", "無固定休", "免訂/排隊", true], ["正餐", "雪場餐廳 カツカレー（炸豬排咖哩）", "3/5・3/6 滑雪", 4.0, 950, "滑雪場", "$", "經典雪場能量餐、拉麵", "雪季每日營業", "免訂/現場", false], ["正餐", "保よし Yasuyoshi（越後湯澤）", "3/5・3/6 滑雪", 4.3, 1100, "越後湯澤站", "$$", "當地人氣定食、越後豚炸豬排", "週三休（需確認）", "免訂/現場", true], ["正餐", "迴轉壽司 本陣（越後湯澤站）", "3/5・3/6 滑雪", 4.1, 1400, "越後湯澤站", "$$", "日本海直送海鮮壽司", "週四休（需確認）", "免訂/現場", false], ["正餐", "ぽんしゅ館 越後湯澤（清酒博物館）", "3/5・3/6 滑雪", 4.4, 3900, "越後湯澤站", "$", "500円試飲5杯新潟地酒、味增小黃瓜", "無固定休", "免訂/現場", true], ["正餐", "ラーメン 維新（湯澤本店）", "3/5・3/6 滑雪", 4.1, 1200, "越後湯澤站", "$", "越後湯澤人氣味噌/鹽味拉麵", "無固定休", "免訂/現場", false], ["正餐", "森瀧 Moritaki（越後湯澤）", "3/5・3/6 滑雪", 4.3, 680, "越後湯澤", "$$", "在地居酒屋、釜飯與串燒", "週三休（需確認）", "建議預約", true], ["小吃", "浅草メンチ（炸肉餅）", "3/4・3/8 市區", 4.2, 2400, "淺草", "$", "現炸多汁和牛豬肉餅", "無固定休", "免訂/排隊", true], ["小吃", "人形町今半 可樂餅", "3/4・3/8 市區", 4.3, 1100, "人形町", "$", "牛肉可樂餅、壽喜燒風味", "無固定休", "免訂/現場", true], ["小吃", "銀だこ Gindaco 章魚燒", "3/4・3/8 市區", 4.0, 1500, "市區各處", "$", "外脆內軟明太子章魚燒", "無固定休", "免訂/現場", false], ["小吃", "花月堂 巨無霸菠蘿麵包（淺草）", "3/4・3/8 市區", 4.2, 3200, "淺草", "$", "外酥內軟現烤菠蘿麵包", "無固定休", "免訂/排隊", true], ["小吃", "丸武玉子燒（築地場外）", "3/4・3/8 市區", 4.2, 1900, "築地", "$", "甜甜熱熱的現煎厚蛋燒", "週日部分休", "免訂/現場", true], ["小吃", "山長玉子燒（築地場外）", "3/4・3/8 市區", 4.3, 2300, "築地", "$", "串烤高湯玉子燒", "無固定休", "免訂/排隊", true], ["小吃", "肉の大山（上野）", "3/4・3/8 市區", 4.1, 2100, "上野", "$", "平價爆汁炸牛肉餅、立飲居酒屋", "無固定休", "免訂/現場", true], ["小吃", "Marion Crepes（原宿竹下通）", "3/4・3/8 市區", 4.0, 2700, "原宿", "$", "經典原宿草莓鮮奶油可麗餅", "無固定休", "免訂/現場", false], ["小吃", "Luke's Lobster（表參道/澀谷）", "3/4・3/8 市區", 4.1, 1600, "表參道/澀谷", "$$", "滿滿龍蝦肉潛艇堡", "無固定休", "免訂/現場", false], ["小吃", "Age.3 炸三明治（銀座）", "3/4・3/8 市區", 4.4, 1400, "銀座", "$", "網美系鮮奶油與鹹甜炸吐司", "無固定休", "免訂/排隊", false], ["小吃", "TruffleBAKERY（廣尾/三軒茶屋/東京）", "3/4・3/8 市區", 4.3, 2200, "東京/廣尾", "$", "爆紅白松露鹽捲麵包", "無固定休", "免訂/排隊", false], ["甜點伴手禮", "Harbs（新宿/銀座/澀谷）", "3/4・3/8 市區", 4.3, 4100, "新宿/銀座", "$$", "水果千層蛋糕（Mille Crepes）", "無固定休", "免訂/排隊", false], ["甜點伴手禮", "QUIL FAIT BON（銀座/青山）", "3/4・3/8 市區", 4.4, 2600, "銀座/青山", "$$", "季節限定水果塔", "無固定休", "免訂/排隊", false], ["甜點伴手禮", "Press Butter Sand（東京車站）", "3/4・3/8 市區", 4.2, 2900, "東京車站", "$$", "焦糖奶油夾心餅乾（必買伴手禮）", "無固定休", "免訂/現場", false], ["甜點伴手禮", "NewYork Perfect Cheese", "3/4・3/8 市區", 4.3, 3300, "東京車站", "$$", "起司奶油脆餅（上午常售完）", "無固定休", "免訂/排隊", false], ["甜點伴手禮", "Butter Butler（新宿/東京）", "3/4・3/8 市區", 4.3, 1800, "新宿/東京車站", "$$", "發酵奶油費南雪（伴手禮人氣王）", "無固定休", "免訂/現場", false], ["甜點伴手禮", "AUDREY（東京車站/日本橋）", "3/4・3/8 市區", 4.2, 1500, "東京車站", "$$", "草莓花束脆餅", "無固定休", "免訂/排隊", false], ["甜點伴手禮", "I'm donut ?（中目黑/原宿/澀谷）", "3/4・3/8 市區", 4.2, 3600, "澀谷/原宿", "$", "超人氣生甜甜圈（建議早點去）", "無固定休", "現場排隊", false], ["甜點伴手禮", "壽々喜園 濃抹茶冰淇淋（淺草）", "3/4・3/8 市區", 4.3, 2900, "淺草", "$", "世界最濃7段抹茶Gelato", "無固定休", "免訂/排隊", true], ["甜點伴手禮", "中村藤吉本店（銀座 SIX）", "3/4・3/8 市區", 4.3, 2400, "銀座", "$$", "宇治抹茶聖代、茶凍", "無固定休", "現場排隊", false], ["甜點伴手禮", "Number Sugar（表參道）", "3/4・3/8 市區", 4.4, 1700, "表參道", "$", "手工焦糖牛奶糖（數字編號口味）", "週二休", "免訂/現場", false], ["甜點伴手禮", "Garrett Popcorn（原宿/東京車站）", "3/4・3/8 市區", 4.1, 1600, "原宿/東京車站", "$", "芝加哥焦糖起司爆米花", "無固定休", "免訂/現場", false], ["甜點伴手禮", "木村家總本店（銀座）", "3/4・3/8 市區", 4.1, 2100, "銀座", "$", "酒種紅豆麵包創始老店", "無固定休", "免訂/現場", false], ["咖啡廳", "Blue Bottle Coffee（清澄白河/青山）", "3/4・3/8 市區", 4.3, 2900, "清澄白河/青山", "$$", "手沖精品咖啡、檸檬鬆餅", "無固定休", "免訂/現場", false], ["咖啡廳", "% Arabica Tokyo（麻布台/嵐山系）", "3/4・3/8 市區", 4.3, 1800, "麻布台/市區", "$$", "Kyoto Latte、西班牙拿鐵", "無固定休", "免訂/現場", false], ["咖啡廳", "Fuglen Tokyo（代代木公園）", "3/4・3/8 市區", 4.4, 3400, "澀谷/代代木", "$$", "北歐淺焙咖啡、晚上變酒吧", "無固定休", "免訂/現場", false], ["咖啡廳", "Glitch Coffee（神保町/銀座）", "3/4・3/8 市區", 4.6, 2300, "銀座/神保町", "$$", "東京必喝淺焙手沖神店", "無固定休", "免訂/排隊", false], ["咖啡廳", "Koffee Mameya（表參道）", "3/4・3/8 市區", 4.5, 1900, "表參道", "$$", "客製化咖啡豆諮詢、無座位立飲", "無固定休", "現場排隊", false], ["咖啡廳", "ONIBUS COFFEE（中目黑/自由之丘）", "3/4・3/8 市區", 4.4, 1500, "中目黑", "$$", "鐵道旁文青咖啡、手沖單品", "無固定休", "免訂/現場", false], ["咖啡廳", "Verve Coffee Roasters（新宿/六本木）", "3/4・3/8 市區", 4.2, 1700, "新宿/六本木", "$$", "加州精品咖啡、早午餐", "無固定休", "免訂/現場", false], ["咖啡廳", "Starbucks Reserve Roastery（中目黑）", "3/4・3/8 市區", 4.4, 8600, "中目黑", "$$$", "全球最大星巴克臻選工坊、麵包調酒", "無固定休", "免訂/現場", false], ["咖啡廳", "Bong en（東銀座）", "3/4・3/8 市區", 4.5, 1100, "銀座", "$", "濃厚拿鐵、盆栽和風設計", "無固定休", "免訂/排隊", false], ["咖啡廳", "Feb's Coffee & Scone（淺草）", "3/4・3/8 市區", 4.3, 920, "淺草", "$", "厚實司康、咖啡拿鐵", "無固定休", "免訂/現場", false], ["咖啡廳", "Turret Coffee（築地）", "3/4・3/8 市區", 4.5, 1600, "築地", "$", "濃厚濃縮拿鐵、築地必訪小店", "無固定休", "免訂/現場", true], ["咖啡廳", "All Seasons Coffee（新宿三丁目）", "3/4・3/8 市區", 4.3, 1300, "新宿", "$$", "大人系焦糖布丁、手沖咖啡", "無固定休", "免訂/現場", false], ["酒吧/餐酒館", "Bar Trench（惠比壽）", "3/4・3/8 市區", 4.5, 1200, "惠比壽", "$$$", "經典草本調酒、隱密酒吧", "週日休", "建議早到", false], ["酒吧/餐酒館", "Golden Gai 新宿黃金街", "3/4・3/8 市區", 4.2, 4800, "新宿", "$$", "特色小酒館聚落", "各店不同", "免訂/現場", true], ["酒吧/餐酒館", "The SG Club（澀谷）", "3/4・3/8 市區", 4.5, 1900, "澀谷", "$$$", "亞洲50大酒吧常客、一樓休閒地下室紳士", "無固定休", "建議早到/預約", false], ["酒吧/餐酒館", "Bar Benfiddich（新宿）", "3/4・3/8 市區", 4.7, 980, "新宿", "$$$", "世界知名無酒單草本藥酒調酒", "週日休", "需預約", false], ["酒吧/餐酒館", "Bar High Five（銀座）", "3/4・3/8 市區", 4.5, 1400, "銀座", "$$$", "日本經典調酒大師店", "週日休", "建議早到", false], ["酒吧/餐酒館", "Gen Yamamoto（麻布十番）", "彈性(需繞道)", 4.6, 450, "麻布十番", "$$$", "⚠️ 需預約 · 季節水果雞尾酒Omakase", "週一休", "需預約", false], ["酒吧/餐酒館", "渋谷のんべい横丁（飲兵衛橫丁）", "3/4・3/8 市區", 4.1, 1600, "澀谷", "$$", "澀谷站旁懷舊紅燈籠居酒屋巷", "各店不同", "免訂/現場", true], ["酒吧/餐酒館", "Ce La Vi Tokyo（澀谷東急廣場）", "3/4・3/8 市區", 4.1, 1700, "澀谷", "$$$", "17-18樓高空夜景露台酒吧", "無固定休", "建議預約", false], ["酒吧/餐酒館", "New York Bar（柏悅酒店新宿）", "3/4・3/8 市區", 4.4, 2800, "新宿", "$$$", "52樓東京夜景、爵士樂現場演奏", "無固定休", "建議確認營業", false], ["網球裝備/用品店", "Tennis Support Center（澀谷店）", "3/4・3/8 市區", 4.3, 680, "澀谷", "$$", "專業網球拍、中古拍尋寶、穿線服務", "無固定休", "免訂/穿線先問", false], ["網球裝備/用品店", "Tennis Support Center（三鷹/綠が丘）", "彈性(需繞道)", 4.4, 540, "三鷹/仙川", "$$", "⚠️ 需小繞道 · 中古球拍庫存極多、專業維修", "週三休（需確認）", "免訂/現場", false], ["網球裝備/用品店", "Tennis Support Center（仙川店）", "彈性(需繞道)", 4.3, 410, "仙川", "$$", "⚠️ 需小繞道 · 試打與中古拍齊全", "週三休（需確認）", "免訂/現場", false], ["網球裝備/用品店", "Windsor Racket Shop（澀谷店）", "3/4・3/8 市區", 4.4, 920, "澀谷", "$$", "大型網球專賣連鎖、最新款 Wilson/Yonex/Babolat", "無固定休", "免訂/現場", false], ["網球裝備/用品店", "Windsor Racket Shop（新宿店）", "3/4・3/8 市區", 4.3, 760, "新宿", "$$", "近新宿站西口、鞋服與球拍齊全", "無固定休", "免訂/現場", false], ["網球裝備/用品店", "Windsor Racket Shop（池袋店）", "3/4・3/8 市區", 4.2, 520, "池袋", "$$", "球拍線材與鞋款種類豐富", "無固定休", "免訂/現場", false], ["網球裝備/用品店", "Windsor Racket Shop（秋葉原店）", "3/4・3/8 市區", 4.2, 480, "秋葉原", "$$", "順逛秋葉原時可去、穿線選擇多", "無固定休", "免訂/現場", false], ["網球裝備/用品店", "Kith Tokyo（宮下公園）", "3/4・3/8 市區", 4.2, 2400, "澀谷 MIYASHITA PARK", "$$$", "潮流運動服飾、偶有 Wilson 聯名款", "無固定休", "免訂/現場", false], ["網球裝備/用品店", "Alpen Tokyo（新宿旗艦店）", "3/4・3/8 市區", 4.3, 4100, "新宿東口", "$$", "8樓大型運動賣場、網球/滑雪裝備一站購足", "無固定休", "免訂/現場", false], ["網球裝備/用品店", "Victoria（御茶ノ水運動街）", "彈性(需繞道)", 4.1, 1600, "御茶ノ水", "$$", "⚠️ 運動街區 · 滑雪用品＋網球裝備大型店", "無固定休", "免訂/現場", false], ["網球裝備/用品店", "Art Sports / 石井體育（上野/新宿）", "3/4・3/8 市區", 4.1, 1100, "上野/新宿", "$$", "運動鞋服、網球配件與滑雪用品", "無固定休", "免訂/現場", false], ["網球裝備/用品店", "Onitsuka Tiger / Asics 旗艦店（原宿/銀座）", "3/4・3/8 市區", 4.4, 2800, "原宿/銀座", "$$", "專業網球鞋（Gel-Resolution / Court FF）", "無固定休", "免訂/現場", false], ["網球裝備/用品店", "Yonex Tokyo Showroom（新橋）", "3/4・3/8 市區", 4.4, 620, "新橋", "$$", "Yonex 官方旗艦展示廳、日製拍款最齊全", "無固定休", "免訂/現場", false], ["網球裝備/用品店", "Wilson / Adidas / Nike 旗艦店（原宿/新宿）", "3/4・3/8 市區", 4.2, 3500, "原宿/新宿", "$$", "服飾鞋款、運動護具與配件", "無固定休", "免訂/現場", false], ["網球裝備/用品店", "Tennis House Fun（上野/御徒町）", "3/4・3/8 市區", 4.3, 390, "上野", "$$", "老牌網球專賣、球線選擇與穿線評價高", "週二休（需確認）", "免訂/現場", false], ["正餐", "AFURI 辛紅（新宿/原宿）", "3/4・3/8 市區", 4.2, 1850, "新宿/原宿", "$$", "柚子辣湯拉麵、炙燒叉燒", "無固定休", "免訂/現場", false], ["正餐", "中華そば 柴崎（調布/需繞道）", "彈性(需繞道)", 4.4, 1620, "調布", "$$", "⚠️ 需小繞道 · 清澈醬油拉麵、現包雲吞", "週三休", "現場排隊", true], ["正餐", "麺や 七彩（八丁堀/東京車站）", "3/4・3/8 市區", 4.3, 2150, "八丁堀/東京", "$$", "現打手揉麵條、喜多方系醬油拉麵", "無固定休", "現場排隊", false], ["正餐", "豚骨らーめん 俺式純情（稻荷町/上野）", "3/4・3/8 市區", 4.3, 1940, "上野/稻荷町", "$$", "濃郁背脂豚骨、炙燒叉燒飯", "週二休", "現場排隊", true], ["正餐", "焼鳥 今井（惠比壽）", "3/4・3/8 市區", 4.4, 1320, "惠比壽", "$$$", "備長炭燒鳥套餐、雞湯炊飯", "週日休", "建議預約", false], ["正餐", "鳥よし（中目黑/六本木）", "3/4・3/8 市區", 4.4, 2480, "中目黑/六本木", "$$$", "東京老牌燒鳥名店、串烤火候極穩", "無固定休", "建議預約", false], ["正餐", "やきとり 宮川（茅場町/日本橋）", "3/4・3/8 市區", 4.3, 1180, "日本橋", "$$$", "老舗雞料理、親子丼與燒鳥", "週日休", "建議預約", false], ["正餐", "牛かつ いろは（澀谷/秋葉原）", "3/4・3/8 市區", 4.2, 3400, "澀谷/秋葉原", "$$", "酥脆炸牛排、明太子山藥泥", "無固定休", "現場排隊", false], ["正餐", "かつ丼 はや田（新宿）", "3/4・3/8 市區", 4.3, 1450, "新宿", "$$", "厚切豬排丼、半熟滑蛋", "無固定休", "現場排隊", false], ["正餐", "壽司 鮨 水谷系／立食い寿司 根室花丸", "3/4・3/8 市區", 4.2, 2200, "銀座/新宿", "$$", "現捏壽司、海膽與鮪魚赤身", "無固定休", "現場排隊", false], ["正餐", "洋食 まつもと（惠比壽）", "3/4・3/8 市區", 4.4, 1290, "惠比壽", "$$$", "米其林推薦洋食、蟹肉可樂餅與漢堡排", "週三休", "建議預約", false], ["正餐", "キッチン南海（神保町/秋葉原）", "3/4・3/8 市區", 4.1, 2650, "神保町", "$", "黑咖哩炸豬排、昭和洋食名店", "週日休", "現場排隊", true], ["小吃", "たい焼き わかば（四谷/需繞道）", "彈性(需繞道)", 4.3, 2890, "四谷", "$", "⚠️ 需小繞道 · 東京三大鯛魚燒、薄皮紅豆", "週日休", "免訂/排隊", true], ["小吃", "たい焼き 写楽（人形町）", "3/4・3/8 市區", 4.2, 1340, "人形町", "$", "現烤鯛魚燒、酥脆邊角", "無固定休", "免訂/現場", true], ["小吃", "雞唐揚げ 専門 縁（市區各處）", "3/4・3/8 市區", 4.1, 1780, "上野/新宿", "$", "蒜香醬油炸雞塊、外帶下酒菜", "無固定休", "免訂/現場", false], ["小吃", "築地 鮪魚串／玉子燒（場外市場）", "3/4・3/8 市區", 4.1, 2100, "築地", "$", "現烤鮪魚頰肉串、散步小吃", "週三/日部分休", "免訂/現場", true], ["甜點伴手禮", "Sugar Butter Sand Tree（東京車站）", "3/4・3/8 市區", 4.2, 3100, "東京車站", "$", "白巧克力穀物夾心餅乾、團購伴手禮", "無固定休", "免訂/現場", false], ["甜點伴手禮", "虎屋 Toraya（赤坂/東京車站）", "3/4・3/8 市區", 4.4, 2350, "赤坂/東京車站", "$$$", "百年和菓子老店、羊羹禮盒", "無固定休", "免訂/現場", false], ["甜點伴手禮", " Shiroi Koibito / 六花亭專櫃", "3/4・3/8 市區", 4.3, 1600, "銀座/東京車站", "$$", "北海道經典伴手禮快閃／選品櫃", "無固定休", "免訂/現場", false], ["咖啡廳", "猿田彦珈琲（惠比壽/新宿）", "3/4・3/8 市區", 4.3, 3500, "惠比壽/新宿", "$$", "東京代表性精品咖啡、拿鐵與手沖", "無固定休", "免訂/現場", false], ["咖啡廳", "TRUNK (HOTEL) COFFEE（富谷/澀谷）", "3/4・3/8 市區", 4.4, 1520, "澀谷/富谷", "$$", "飯店質感咖啡吧、戶外露台座位", "無固定休", "免訂/現場", false], ["酒吧/餐酒館", "Zoo Bar（新宿）", "3/4・3/8 市區", 4.5, 860, "新宿", "$$$", "動物造型調酒、氣氛輕鬆", "無固定休", "建議早到", false], ["酒吧/餐酒館", "Célavi / 惠比壽橫丁", "3/4・3/8 市區", 4.1, 2900, "惠比壽", "$$", "熱鬧居酒屋橫丁、串燒與啤酒", "無固定休", "免訂/現場", true], ["網球裝備/用品店", "Tennis Support Center（高井戶/杉並）", "彈性(需繞道)", 4.3, 320, "杉並/高井戶", "$$", "⚠️ 需小繞道 · 中古拍與穿線交流店", "週三休（需確認）", "免訂/現場", false], ["網球裝備/用品店", "Babolat / 綜合運動專櫃（新宿高島屋）", "3/4・3/8 市區", 4.2, 1950, "新宿南口", "$$", "百貨退稅方便、網球鞋與護具齊全", "無固定休", "免訂/現場", false], ["網球裝備/用品店", "Sports Depo（新宿/上野）", "3/4・3/8 市區", 4.1, 2300, "新宿/上野", "$$", "大型運動用品量販、拍線與握把布多", "無固定休", "免訂/現場", false], ["網球裝備/用品店", "Tecnifibre / Dunlop 經銷店（神田）", "3/4・3/8 市區", 4.2, 410, "神田/御茶ノ水", "$$", "運動街周邊網球專賣、穿線選擇多", "無固定休", "免訂/現場", false], ["網球裝備/用品店", "ASICS RUN TOKYO MARUNOUCHI", "3/4・3/8 市區", 4.5, 1120, "丸之內/東京車站", "$$", "專業足測服務、Court/跑鞋試穿", "無固定休", "免訂/現場", false], ["網球裝備/用品店", "New Balance Run Hub（六本木/原宿）", "3/4・3/8 市區", 4.3, 980, "原宿/六本木", "$$", "運動鞋款與訓練服飾、退稅支援", "無固定休", "免訂/現場", false]];
+    const TEA_PLACES = [{"name": "Sakurai Japanese Tea Experience（櫻井焙茶研究所）", "area": "表參道／南青山", "price": "¥2,500–¥6,500", "duration": "約 60 分鐘", "booking": "建議線上預約", "note": "現代極簡茶吧空間，由茶師現場手沖玉露、煎茶與焙茶，並搭配和菓子或茶酒體驗。", "rating": 4.6}, {"name": "茶禅（Chazen）銀座茶道體驗", "area": "銀座（東銀座站步行）", "price": "約 ¥4,500–¥6,000", "duration": "約 45–60 分鐘", "booking": "需預約", "note": "提供英文解說的正規裏千家流派茶道體驗，包含欣賞掛軸、示範與親自刷抹茶。", "rating": 4.7}, {"name": "Maikoya Tokyo（淺草茶道體驗）", "area": "淺草", "price": "約 ¥5,500–¥12,000", "duration": "約 45–90 分鐘", "booking": "需預約", "note": "鄰近淺草寺，可選擇單純茶道或搭配和服穿戴方案，新手友善、對外國旅客說明詳細。", "rating": 4.8}, {"name": "一保堂茶舗 丸の内店（喫茶室 嘉木）", "area": "丸之內／東京車站", "price": "約 ¥1,000–¥2,000", "duration": "自由停留", "booking": "現場候位", "note": "京都老字號茶舖，店員會示範玉露、濃茶／薄茶的正確沖泡方式並讓客人親自體驗最後一泡。", "rating": 4.5}, {"name": "八雲茶寮（Yakumo Saryo）", "area": "目黑／都立大學", "price": "約 ¥3,000–¥8,000", "duration": "約 60–90 分鐘", "booking": "建議預約", "note": "靜謐日式庭園宅邸，結合現代茶室與和菓子，環境極具禪意（需小繞道）。", "rating": 4.6}, {"name": "古桑庵（Kosoan）", "area": "自由之丘", "price": "約 ¥1,000–¥1,800", "duration": "自由停留", "booking": "免訂／現場", "note": "百年古民家茶屋，可眺望日式庭園享用現刷抹茶與和菓子，氣氛輕鬆無壓力。", "rating": 4.4}];
+    const PRIOR_WEIGHT = 250, PRIOR_RATING = 4.05;
+
+    const PLACES = RAW_PLACES.map((r, i) => {
+      const [cat, name, day, rating, reviews, area, price, note, closed, booking, cash] = r;
+      const adjRating = Number(((reviews * rating + PRIOR_WEIGHT * PRIOR_RATING) / (reviews + PRIOR_WEIGHT)).toFixed(2));
+      const reliability = Math.round((reviews / (reviews + PRIOR_WEIGHT)) * 100);
+      const offRoute = day.includes('需繞道') || note.includes('需小繞道');
+      const needBooking = booking.includes('預約');
+      const proximity = offRoute ? '非主線/需繞道' : '行程附近';
+      const isGoldTier = adjRating >= 4.25 && reliability >= 55;
+      const isHiddenGem = !isGoldTier && rating >= 4.4 && reliability < 55;
+      const isClassicPopular = !isGoldTier && !isHiddenGem && reliability >= 75 && rating < 4.1;
+      return { id: i + 1, cat, name, day, rating, reviews, area, price, note, closed, booking, cash, adjRating, reliability, offRoute, needBooking, proximity, isGoldTier, isHiddenGem, isClassicPopular };
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 1800);
+    }
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已複製：' + text)).catch(() => {});
+      }
+    }
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob(['\ufeff' + content], { type: mime + ';charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+
+    // ==================== Google Sheet 即時同步核心 ====================
+    let itineraryBusy = false, checklistBusy = false, sharedExpenseBusy = false;
+    let _lastItineraryEditAt = 0;
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try { return await fetch(url, { ...options, signal: controller.signal }); }
+      finally { clearTimeout(timer); }
+    }
+
+    function setItineraryStatus(msg, isError = false) {
+      const el = document.getElementById('itinerary-sync-status');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = isError ? 'text-rose-600' : 'text-slate-500';
+    }
+    function setChecklistStatus(msg, isError = false) {
+      const el = document.getElementById('checklist-sync-status');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = isError ? 'text-rose-600' : 'text-slate-500';
+    }
+    function setExpenseStatus(msg, isError = false) {
+      const el = document.getElementById('shared-expense-status');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = isError ? 'text-xs text-rose-600' : 'text-xs text-slate-500';
+    }
+
+    function parseSlotEntries(raw, fallbackType) {
+      if (Array.isArray(raw)) {
+        return raw.map((x, idx) => ({
+          id: String(x.id || ('e_' + idx + '_' + Math.random().toString(36).slice(2, 6))),
+          type: String(x.type || fallbackType),
+          text: String(x.text || '').trim()
+        })).filter(x => x.text);
+      }
+      const str = String(raw || '').trim();
+      if (!str) return [];
+      try {
+        const parsed = JSON.parse(str);
+        if (Array.isArray(parsed)) return parseSlotEntries(parsed, fallbackType);
+      } catch (_) {}
+      return str.split(/\n|；|;|\s*→\s*/).map((part, idx) => ({
+        id: 'e_' + idx + '_' + Math.random().toString(36).slice(2, 6),
+        type: fallbackType,
+        text: part.trim()
+      })).filter(x => x.text);
+    }
+
+    function formatCleanDate(raw) {
+      const s = String(raw || '').trim().replace(/^'/, '');
+      if (!s) return '';
+      if (/^\d{1,2}月\d{1,2}日$/.test(s)) return s;
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        return `${d.getMonth() + 1}月${d.getDate()}日`;
+      }
+      return s;
+    }
+
+    function normalizeItineraryItem(x, idx) {
+      return {
+        id: String(x.id || ('itin_' + idx)),
+        day: String(x.day || ''),
+        date: formatCleanDate(x.date),
+        title: String(x.title || ''),
+        badge: String(x.badge || ''),
+        morningItems: parseSlotEntries(x.morningItems ?? x.morning, '景點'),
+        eveningItems: parseSlotEntries(x.eveningItems ?? x.evening, '餐廳'),
+        updated_by: String(x.updated_by || '')
+      };
+    }
+
+    async function loadItinerary(silent = false) {
+      if (!GAS_API || itineraryBusy) return;
+      if (silent && (Date.now() - _lastItineraryEditAt < 20000)) return;
+      try {
+        const res = await fetchWithTimeout(GAS_API + '?resource=itinerary&t=' + Date.now(), { cache: 'no-store' }, 8000);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.items) && data.items.length) {
+          const normalized = data.items.map((x, idx) => ({ ...normalizeItineraryItem(x, idx), _fromSheet: true }));
+
+          // Deduplicate by id, keeping the richest row (most items in morning+evening)
+          const byId = new Map();
+          for (const item of normalized) {
+            const key = String(item.id || '').trim().toLowerCase();
+            if (!key) continue;
+            const prev = byId.get(key);
+            if (!prev) {
+              byId.set(key, item);
+            } else {
+              const prevCount = (prev.morningItems?.length || 0) + (prev.eveningItems?.length || 0);
+              const curCount = (item.morningItems?.length || 0) + (item.eveningItems?.length || 0);
+              if (curCount > prevCount) byId.set(key, item);
+            }
+          }
+
+          let deduped = [...byId.values()];
+
+          // Sort by Day number if present (Day 1, Day 2, Day 3, Day 4, Day 5...)
+          const dayNum = d => {
+            const m = String(d.day || d.id || '').match(/(\d+)/);
+            return m ? Number(m[1]) : 999;
+          };
+          deduped.sort((a, b) => dayNum(a) - dayNum(b));
+
+          // If Sheet only returned a subset of default days (e.g. only day1 & day5),
+          // keep all Sheet items and only fill missing core default days if local/default had 5 days
+          const defaultIds = ['day1', 'day2', 'day3', 'day4', 'day5'];
+          const sheetDefaultMatches = deduped.filter(d => defaultIds.includes(String(d.id).toLowerCase()));
+          if (sheetDefaultMatches.length > 0 && sheetDefaultMatches.length < defaultIds.length) {
+            const presentIds = new Set(deduped.map(d => String(d.id).toLowerCase()));
+            for (const defItem of DEFAULT_ITINERARY) {
+              if (!presentIds.has(defItem.id.toLowerCase())) {
+                deduped.push({ ...defItem, _fromSheet: false });
+              }
+            }
+            deduped.sort((a, b) => dayNum(a) - dayNum(b));
+          }
+
+          itineraryItems = deduped;
+          saveItineraryLocalCache();
+          renderItinerary();
+          setItineraryStatus('已同步 Sheet · ' + new Date().toLocaleTimeString());
+        } else {
+          setItineraryStatus('Sheet 尚無行程（顯示預設）');
+        }
+      } catch (err) {
+        setItineraryStatus('離線／同步失敗（顯示本機快取）', true);
+      }
+    }
+
+    async function postItinerary(payload) {
+      if (!GAS_API) return true;
+      itineraryBusy = true;
+      setItineraryStatus('同步中…');
+      try {
+        const res = await fetchWithTimeout(GAS_API, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ ...payload, updated_by: activeUser || '旅伴' })
+        }, 15000);
+        const result = await res.json();
+        if (!result.ok) throw new Error(result.error || '寫入失敗');
+        setItineraryStatus('已同步 Sheet · ' + new Date().toLocaleTimeString());
+        return true;
+      } catch (err) {
+        setItineraryStatus('Sheet 同步失敗（已存本機）', true);
+        return false;
+      } finally {
+        itineraryBusy = false;
+      }
+    }
+
+    async function loadChecklist(silent = false) {
+      if (!GAS_API || checklistBusy) return;
+      try {
+        const res = await fetchWithTimeout(GAS_API + '?t=' + Date.now(), { cache: 'no-store' }, 8000);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.items) && data.items.length) {
+          checklist = data.items.map(i => ({
+            id: String(i.id || ''),
+            category: String(i.category || '行前'),
+            label: String(i.label || ''),
+            checked: Boolean(i.checked),
+            updated_by: String(i.updated_by || '')
+          })).filter(i => i.id && i.label);
+          localStorage.setItem('jp_checklist_v4', JSON.stringify(checklist));
+          renderChecklist();
+          setChecklistStatus('已同步 Sheet · ' + new Date().toLocaleTimeString());
+        } else {
+          setChecklistStatus('Sheet 尚無資料（顯示預設 40 項）');
+        }
+      } catch (err) {
+        setChecklistStatus('同步失敗（顯示本機快取）', true);
+      }
+    }
+
+    async function postChecklist(payload) {
+      if (!GAS_API) return true;
+      checklistBusy = true;
+      setChecklistStatus('同步中…');
+      try {
+        const res = await fetchWithTimeout(GAS_API, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ ...payload, updated_by: activeUser || '旅伴' })
+        }, 15000);
+        const result = await res.json();
+        if (!result.ok) throw new Error(result.error || '寫入失敗');
+        setChecklistStatus('已同步 Sheet · ' + new Date().toLocaleTimeString());
+        return true;
+      } catch (err) {
+        setChecklistStatus('寫入失敗（已存本機）', true);
+        return false;
+      } finally {
+        checklistBusy = false;
+      }
+    }
+
+    async function loadSharedExpenses(silent = false) {
+      if (!GAS_API || sharedExpenseBusy) return;
+      try {
+        const res = await fetchWithTimeout(GAS_API + '?resource=expenses&t=' + Date.now(), { cache: 'no-store' }, 8000);
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.items)) {
+          sharedExpenses = data.items;
+          localStorage.setItem('jp_shared_expenses_v3', JSON.stringify(sharedExpenses));
+          if (Array.isArray(data.people) && data.people.length) {
+            const LEGACY_DEFAULT = ['Chien', 'Mandy', 'Finn', 'Edward'];
+            const cleanedSheet = data.people.map(x => String(x).trim()).filter(Boolean);
+            const isLegacyDefault = cleanedSheet.length === 4 && cleanedSheet.every(n => LEGACY_DEFAULT.includes(n));
+            if (!isLegacyDefault) {
+              // 合併 Sheet 與本機已領取的身分，避免剛領取的名字被舊 Sheet 蓋掉
+              const merged = [...new Set([...cleanedSheet, ...sharedPeople, ...(activeUser ? [activeUser] : [])])];
+              sharedPeople = merged;
+              sharedActivePeople = [...sharedPeople];
+              localStorage.setItem(SHARED_PEOPLE_STORAGE_KEY, JSON.stringify(sharedPeople));
+            } else if (activeUser && !sharedPeople.includes(activeUser)) {
+              sharedPeople.push(activeUser);
+              sharedActivePeople = [...sharedPeople];
+              localStorage.setItem(SHARED_PEOPLE_STORAGE_KEY, JSON.stringify(sharedPeople));
+            }
+          }
+          renderSharedPeople();
+          updateIdentityUI();
+          renderSharedExpenses();
+          setExpenseStatus('已同步 Sheet · ' + new Date().toLocaleTimeString());
+        }
+      } catch (err) {
+        setExpenseStatus('同步失敗（顯示本機快取）', true);
+      }
+    }
+
+    async function postSharedExpense(payload) {
+      if (!GAS_API) return true;
+      sharedExpenseBusy = true;
+      setExpenseStatus('同步中…');
+      try {
+        const res = await fetchWithTimeout(GAS_API, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ ...payload, updated_by: activeUser || '旅伴' })
+        }, 15000);
+        const result = await res.json();
+        if (!result.ok) throw new Error(result.error || '寫入失敗');
+        setExpenseStatus('已同步 Sheet · ' + new Date().toLocaleTimeString());
+        return true;
+      } catch (err) {
+        setExpenseStatus('寫入失敗（已存本機）', true);
+        return false;
+      } finally {
+        sharedExpenseBusy = false;
+      }
+    }
+
+    async function loadRatings(silent = false) {
+      if (!GAS_API) return;
+      try {
+        const res = await fetchWithTimeout(GAS_API + '?resource=ratings&t=' + Date.now(), { cache: 'no-store' }, 8000);
+        const data = await res.json();
+        if (data.ok && data.ratings && typeof data.ratings === 'object') {
+          userRatings = data.ratings;
+          localStorage.setItem(USER_RATINGS_KEY, JSON.stringify(userRatings));
+          renderDirectory();
+        }
+      } catch (_) {}
+    }
+
+    async function postRating(placeId, user, score) {
+      if (!GAS_API) return;
+      try {
+        await fetchWithTimeout(GAS_API, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'rating_save', place_id: String(placeId), user, score: Number(score) || 0, updated_by: user })
+        }, 15000);
+      } catch (_) {}
+    }
+
+    // 頁籤切換
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('bg-white', 'text-navy', 'shadow-sm');
+          b.classList.add('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+        });
+        btn.classList.add('bg-white', 'text-navy', 'shadow-sm');
+        btn.classList.remove('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + target).classList.remove('hidden');
+      });
+    });
+
+    // ==================== 身分組領取、刪除與個人評分系統 ====================
+    const IDENTITY_KEY = 'jp_trip_active_user_v1';
+    const USER_RATINGS_KEY = 'jp_trip_user_ratings_v1';
+    const SHARED_PEOPLE_STORAGE_KEY = 'jp_shared_people_v3';
+
+    let activeUser = (localStorage.getItem(IDENTITY_KEY) || '').trim();
+    let userRatings = JSON.parse(localStorage.getItem(USER_RATINGS_KEY) || '{}');
+    const LEGACY_PEOPLE_SET = new Set(['Chien', 'Mandy', 'Finn', 'Edward']);
+    let _initPeople = JSON.parse(localStorage.getItem(SHARED_PEOPLE_STORAGE_KEY) || 'null') || [];
+    if (Array.isArray(_initPeople) && _initPeople.length === 4 && _initPeople.every(n => LEGACY_PEOPLE_SET.has(n))) {
+      _initPeople = [];
+      localStorage.setItem(SHARED_PEOPLE_STORAGE_KEY, JSON.stringify([]));
+    }
+    let sharedPeople = Array.isArray(_initPeople) ? _initPeople : [];
+    let sharedActivePeople = [...sharedPeople];
+
+    function getAllMembers() {
+      const set = new Set([...sharedPeople]);
+      if (activeUser) set.add(activeUser);
+      return [...set];
+    }
+
+    function updateIdentityUI() {
+      const badge = document.getElementById('editor-name-badge');
+      const btn = document.getElementById('editor-name-btn');
+      if (badge) badge.textContent = activeUser || '點此領取身分';
+      if (btn) btn.title = activeUser ? `目前身分：${activeUser}（點擊可切換）` : '點擊領取身分組';
+      const payerSel = document.getElementById('shared-payer');
+      if (payerSel && activeUser && [...payerSel.options].some(o => o.value === activeUser)) payerSel.value = activeUser;
+    }
+
+    function claimIdentity(name) {
+      const cleaned = String(name || '').trim();
+      if (!cleaned) { showToast('請輸入有效名字'); return; }
+      activeUser = cleaned;
+      localStorage.setItem(IDENTITY_KEY, cleaned);
+      if (!sharedPeople.includes(cleaned)) {
+        sharedPeople.push(cleaned);
+        sharedActivePeople = [...sharedPeople];
+        localStorage.setItem(SHARED_PEOPLE_STORAGE_KEY, JSON.stringify(sharedPeople));
+        renderSharedPeople();
+        postSharedExpense({ action: 'people_save', people: sharedPeople });
+      }
+      const inp = document.getElementById('identity-custom-input');
+      if (inp) inp.value = '';
+      updateIdentityUI();
+      closeIdentityModal();
+      renderDirectory();
+      renderChecklist();
+      showToast(`已領取身分：${cleaned}`);
+    }
+
+    function deleteIdentity(name) {
+      const target = String(name || '').trim();
+      if (!target) return;
+      if (!confirm(`確定要刪除身分「${target}」嗎？\n（會一併從分帳成員名單移除，但已輸入的歷史花費紀錄不會被刪除）`)) return;
+      sharedPeople = sharedPeople.filter(n => n !== target);
+      sharedActivePeople = sharedActivePeople.filter(n => n !== target);
+      localStorage.setItem(SHARED_PEOPLE_STORAGE_KEY, JSON.stringify(sharedPeople));
+      postSharedExpense({ action: 'people_save', people: sharedPeople });
+      if (activeUser === target) {
+        activeUser = '';
+        localStorage.removeItem(IDENTITY_KEY);
+      }
+      updateIdentityUI();
+      renderSharedPeople();
+      renderDirectory();
+      renderChecklist();
+      openIdentityModal(!activeUser);
+      showToast(`已刪除身分：${target}`);
+    }
+
+    function openIdentityModal(force = false) {
+      const modal = document.getElementById('identity-modal');
+      const grid = document.getElementById('identity-preset-grid');
+      const closeBtn = document.getElementById('identity-close-btn');
+      if (!modal || !grid) return;
+      const members = getAllMembers();
+      if (!members.length) {
+        grid.innerHTML = `<div class="col-span-2 text-center text-xs text-slate-400 py-3 rounded-xl border border-dashed border-slate-300">目前尚無成員，請直接在下方輸入名字領取身分</div>`;
+      } else {
+        grid.innerHTML = members.map(m => {
+          const isCurrent = m === activeUser;
+          return `<div class="relative flex items-center">
+            <button type="button" data-claim-user="${escapeHTML(m)}" class="w-full pl-3 pr-8 py-2.5 rounded-xl border text-sm font-semibold transition-all flex items-center justify-center gap-1.5 ${isCurrent ? 'bg-amber-400 text-slate-950 border-amber-500 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100'}">
+              <span>${isCurrent ? '✅' : '👤'}</span><span class="truncate">${escapeHTML(m)}</span>
+            </button>
+            <button type="button" data-del-user="${escapeHTML(m)}" title="刪除身分「${escapeHTML(m)}」" class="absolute right-1.5 w-6 h-6 rounded-lg flex items-center justify-center text-xs ${isCurrent ? 'text-slate-800 hover:bg-amber-500/40' : 'text-slate-400 hover:text-rose-600 hover:bg-rose-50'} transition-colors">✕</button>
+          </div>`;
+        }).join('');
+      }
+      grid.querySelectorAll('[data-claim-user]').forEach(btn => btn.addEventListener('click', () => claimIdentity(btn.dataset.claimUser)));
+      grid.querySelectorAll('[data-del-user]').forEach(btn => btn.addEventListener('click', ev => { ev.stopPropagation(); deleteIdentity(btn.dataset.delUser); }));
+      if (closeBtn) closeBtn.classList.toggle('hidden', force && !activeUser);
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    function closeIdentityModal() {
+      const modal = document.getElementById('identity-modal');
+      if (!modal) return;
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    }
+
+    function saveUserRating(placeId, score) {
+      if (!activeUser) { openIdentityModal(false); showToast('請先領取身分組再進行評分！'); return; }
+      if (!userRatings[placeId]) userRatings[placeId] = {};
+      if (score === 0) delete userRatings[placeId][activeUser];
+      else userRatings[placeId][activeUser] = Number(score);
+      localStorage.setItem(USER_RATINGS_KEY, JSON.stringify(userRatings));
+      renderDirectory();
+      postRating(placeId, activeUser, score);
+      showToast(`${activeUser} 已評分：${score === 0 ? '清除' : score + ' 星'}`);
+    }
+
+    document.addEventListener('click', e => {
+      const t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      if (t.closest('#qa-suggest-box') || t.closest('#ee-suggest-box')) return;
+
+      if (t.closest('#qa-toggle-suggest')) {
+        if (Date.now() - _suggestPickedAt < 200) return;
+        const box = document.getElementById('qa-suggest-box');
+        if (box && !box.classList.contains('hidden')) { box.classList.add('hidden'); box.dataset.openTs = '0'; _suggestActiveBox = null; }
+        else renderQaSuggestBox(true);
+        return;
+      }
+      if (t.closest('#ee-toggle-suggest')) {
+        if (Date.now() - _suggestPickedAt < 200) return;
+        const box = document.getElementById('ee-suggest-box');
+        if (box && !box.classList.contains('hidden')) { box.classList.add('hidden'); box.dataset.openTs = '0'; _suggestActiveBox = null; }
+        else renderEeSuggestBox(true);
+        return;
+      }
+      if (!t.closest('#qa-text') && !t.closest('#qa-near-only') && !t.closest('#qa-include-tennis')) {
+        const b = document.getElementById('qa-suggest-box');
+        if (b && !b.classList.contains('hidden') && (Date.now() - Number(b.dataset.openTs || '0') > 180)) {
+          b.classList.add('hidden'); _suggestActiveBox = null;
+        }
+      }
+      if (!t.closest('#ee-text') && !t.closest('#ee-near-only') && !t.closest('#ee-include-tennis')) {
+        const b = document.getElementById('ee-suggest-box');
+        if (b && !b.classList.contains('hidden') && (Date.now() - Number(b.dataset.openTs || '0') > 180)) {
+          b.classList.add('hidden'); _suggestActiveBox = null;
+        }
+      }
+      if (t.closest('#qa-close') || t.closest('#qa-cancel') || e.target.id === 'quick-add-modal') closeQuickAddModal();
+      if (t.closest('#qa-confirm') && _qaTarget) {
+        if (Date.now() - _suggestPickedAt < 120) return;
+        const btn = t.closest('#qa-confirm');
+        if (btn.dataset.submitting === '1') return;
+        const text = document.getElementById('qa-text').value.trim();
+        if (!text) return;
+        btn.dataset.submitting = '1';
+        const type = document.getElementById('qa-type').value;
+        const warn = (type === '餐廳' || findMatchingPlace(text)) ? getClosedWarningForPlace(text) : null;
+        if (warn && !confirm(`⚠️ 營業提醒：${warn.placeName}（${warn.closed}）。仍要加入此行程嗎？`)) {
+          btn.dataset.submitting = '0';
+          return;
+        }
+        const targetDay = _qaTarget;
+        const targetSlot = _qaSlot;
+        targetDay[targetSlot] = [...(targetDay[targetSlot] || []), { id: 'e_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), type, text }];
+        closeQuickAddModal();
+        persistDay(targetDay, '已新增行程').finally(() => { btn.dataset.submitting = '0'; });
+        return;
+      }
+      if (t.closest('#ee-close') || t.closest('#ee-cancel') || e.target.id === 'entry-edit-modal') closeEntryEditModal();
+      if (t.closest('#open-add-day-btn')) {
+        if (PREVIEW_MODE) { showToast('瀏覽模式已鎖定行程修改'); return; }
+        document.getElementById('ad-day').value = `Day ${itineraryItems.length + 1}`;
+        const p = document.getElementById('ad-date-preset');
+        const d = document.getElementById('ad-date');
+        if (p && d) { p.value = '3月9日'; d.classList.add('hidden'); d.value = '3月9日'; }
+        document.getElementById('ad-title').value = '';
+        document.getElementById('ad-badge').value = '';
+        const m = document.getElementById('add-day-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+      }
+      if (t.closest('#ad-close') || t.closest('#ad-cancel') || e.target.id === 'add-day-modal') {
+        const m = document.getElementById('add-day-modal'); m.classList.add('hidden'); m.classList.remove('flex');
+      }
+    });
+
+    document.addEventListener('submit', e => {
+      if (e.target && e.target.id === 'identity-custom-form') {
+        e.preventDefault();
+        const inp = document.getElementById('identity-custom-input');
+        const val = inp ? inp.value.trim() : '';
+        if (val) claimIdentity(val); else showToast('請輸入有效名字');
+      }
+    });
+
+    // ==================== 1. 行程總覽（完整拖拉、改、刪、刪整天、加一條、加一天、點餐廳彈窗） ====================
+    const DEFAULT_ITINERARY = [
+      { id: 'day1', day: 'Day 1', date: '3月4日', title: '市區', badge: '抵達・市區',
+         morningItems: [
+           { id: 'd1m1', type: '交通', text: '去程：02:30 → 06:35 → 前往市區放行李' },
+           { id: 'd1m2', type: '景點', text: '澀谷/新宿逛街（Windsor / Alpen Tokyo）' }
+         ],
+         eveningItems: [
+           { id: 'd1e1', type: '餐廳', text: '一蘭拉麵（澀谷/新宿）' }
+         ] },
+      { id: 'day2', day: 'Day 2', date: '3月5日', title: '滑雪', badge: '滑雪 Day 1',
+         morningItems: [
+           { id: 'd2m1', type: '交通', text: '出發前往滑雪場' },
+           { id: 'd2m2', type: '活動', text: '領取雪具・滑雪場滑行' }
+         ],
+         eveningItems: [
+           { id: 'd2e1', type: '餐廳', text: '湯澤/雪場 越後蕎麥麵（中野屋）' }
+         ] },
+      { id: 'day3', day: 'Day 3', date: '3月6日', title: '滑雪', badge: '滑雪 Day 2',
+         morningItems: [
+           { id: 'd3m1', type: '活動', text: '滑雪 Day 2・全天滑行' }
+         ],
+         eveningItems: [
+           { id: 'd3e1', type: '活動', text: '歸還租借雪具' },
+           { id: 'd3e2', type: '交通', text: '返回東京市區住宿' }
+         ] },
+      { id: 'day4', day: 'Day 4', date: '3月7日', title: '演唱會', badge: '重頭戲',
+         morningItems: [
+           { id: 'd4m1', type: '活動', text: '演唱會周邊購買 / 咖啡廳休息' }
+         ],
+         eveningItems: [
+           { id: 'd4e1', type: '活動', text: '演唱會入場開唱' },
+           { id: 'd4e2', type: '餐廳', text: '散場慶功晚餐' }
+         ] },
+      { id: 'day5', day: 'Day 5', date: '3月8日', title: '市區', badge: '採買・返程',
+         morningItems: [
+           { id: 'd5m1', type: '景點', text: '退房寄放行李 → 東京車站買伴手禮' }
+         ],
+         eveningItems: [
+           { id: 'd5e1', type: '交通', text: '回程：22:05 → 3/9 01:25（建議 19:30 前抵機場報到）' }
+         ] }
+    ];
+
+    const ITIN_CACHE_KEY = 'jp_tokyo_itinerary_v19_13';
+    let _rawItin = JSON.parse(localStorage.getItem(ITIN_CACHE_KEY) || 'null') || DEFAULT_ITINERARY;
+    let itineraryItems = (() => {
+      if (!Array.isArray(_rawItin) || !_rawItin.length) return DEFAULT_ITINERARY;
+      const map = new Map();
+      for (const x of _rawItin) {
+        const k = String(x.id || '').trim().toLowerCase();
+        if (!k) continue;
+        if (!map.has(k)) map.set(k, x);
+      }
+      const arr = [...map.values()];
+      return arr.length ? arr : DEFAULT_ITINERARY;
+    })();
+
+    function saveItineraryLocalCache() {
+      try { localStorage.setItem(ITIN_CACHE_KEY, JSON.stringify(itineraryItems)); } catch (_) {}
+    }
+
+    async function persistDay(dayItem, toastMsg) {
+      if (PREVIEW_MODE) { showToast('瀏覽模式已鎖定行程修改'); return false; }
+      _lastItineraryEditAt = Date.now();
+      dayItem.updated_by = activeUser || '旅伴';
+      saveItineraryLocalCache();
+      renderItinerary();
+      const payloadItem = {
+        id: dayItem.id, day: dayItem.day, date: dayItem.date,
+        title: dayItem.title, badge: dayItem.badge,
+        morning: JSON.stringify(dayItem.morningItems || []),
+        evening: JSON.stringify(dayItem.eveningItems || [])
+      };
+      let ok = await postItinerary({ action: dayItem._fromSheet ? 'itinerary_update' : 'itinerary_add', item: payloadItem });
+      if (!ok && dayItem._fromSheet) {
+        ok = await postItinerary({ action: 'itinerary_add', item: payloadItem });
+      }
+      if (ok) { dayItem._fromSheet = true; saveItineraryLocalCache(); showToast(toastMsg); }
+      else { showToast(toastMsg + '（已存本機，Sheet 同步失敗）'); }
+      return ok;
+    }
+
+    function typeBadge(type) {
+      const map = { '餐廳': 'bg-amber-100 text-amber-900', '交通': 'bg-sky-100 text-sky-900', '景點': 'bg-emerald-100 text-emerald-900', '活動': 'bg-violet-100 text-violet-900', '備註': 'bg-rose-100 text-rose-800' };
+      return map[type] || 'bg-slate-200 text-slate-700';
+    }
+
+    function findMatchingPlace(text) {
+      const raw = String(text || '').trim();
+      if (!raw) return null;
+      const norm = raw.toLowerCase();
+      let hit = PLACES.find(p => norm === p.name.toLowerCase() || norm.startsWith(p.name.toLowerCase()));
+      if (hit) return hit;
+      const base = raw.replace(/[（(][^）)]*[）)]/g, '').trim().toLowerCase();
+      if (base.length >= 2) {
+        hit = PLACES.find(p => p.name.toLowerCase().includes(base) || base.includes(p.name.toLowerCase()));
+      }
+      return hit || null;
+    }
+
+    function renderSlotList(dayItem, slotKey, list) {
+      const slotLabel = slotKey === 'eveningItems' ? '晚上' : '白天';
+      const rows = list.length ? list.map((entry, idx) => {
+        const isPlace = entry.type === '餐廳' || Boolean(findMatchingPlace(entry.text));
+        const textHtml = isPlace
+          ? `<button type="button" data-place-info="${escapeHTML(entry.text)}" class="itin-place-link text-left text-slate-800 break-words" title="查看店家資訊、地圖與直接記帳">${escapeHTML(entry.text)}</button>`
+          : `<span class="text-slate-800 break-words">${escapeHTML(entry.text)}</span>`;
+        return `
+        <div draggable="true" data-day-id="${escapeHTML(dayItem.id)}" data-slot="${slotKey}" data-eid="${escapeHTML(entry.id)}" data-idx="${idx}" data-entry-type="${escapeHTML(entry.type || '備註')}" class="itin-entry-row flex items-center justify-between gap-2 rounded-lg bg-white border border-slate-200/80 px-2.5 py-2 text-xs sm:text-sm">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="itin-drag-handle shrink-0" title="按住拖拉排序或跨天／跨時段搬移">⋮⋮</span>
+            <span class="shrink-0 px-1.5 py-0.5 rounded text-[11px] font-semibold ${typeBadge(entry.type)}">${escapeHTML(entry.type)}</span>
+            ${textHtml}
+          </div>
+          <div class="itin-edit-ctrl flex items-center gap-1 shrink-0">
+            <button type="button" data-entry-edit="${escapeHTML(dayItem.id)}" data-slot="${slotKey}" data-eid="${escapeHTML(entry.id)}" class="px-1.5 py-0.5 rounded hover:bg-slate-100 text-navy font-medium">改</button>
+            <button type="button" data-entry-del="${escapeHTML(dayItem.id)}" data-slot="${slotKey}" data-eid="${escapeHTML(entry.id)}" class="px-1.5 py-0.5 rounded hover:bg-rose-50 text-rose-600">刪</button>
+          </div>
+        </div>`;
+      }).join('') : `<div class="text-xs text-slate-400 italic px-2 py-1.5">此${slotLabel}尚無項目</div>`;
+
+      return `
+        <div class="itin-slot-box rounded-xl bg-slate-50 p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-navy text-sm">${slotLabel}（${list.length} 條）</span>
+            <button type="button" data-quick-add="${escapeHTML(dayItem.id)}" data-slot="${slotKey}" class="itin-edit-ctrl text-xs text-emerald-700 font-medium hover:underline">＋ 加一條到此${slotLabel}</button>
+          </div>
+          <div class="itin-slot-list space-y-1.5 min-h-[28px]" data-day-id="${escapeHTML(dayItem.id)}" data-slot="${slotKey}">${rows}</div>
+        </div>`;
+    }
+
+    function renderItinerary() {
+      const grid = document.getElementById('itinerary-grid');
+      if (!itineraryItems.length) {
+        grid.innerHTML = '<div class="md:col-span-2 bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-400">尚無行程資料</div>';
+        return;
+      }
+      grid.innerHTML = itineraryItems.map(item => {
+        const isHighlight = String(item.badge).includes('重頭戲') || String(item.title).includes('演唱會');
+        return `
+          <article class="bg-white rounded-2xl ${isHighlight ? 'border-2 border-amber-400/60' : 'border border-slate-200'} shadow-sm p-5 flex flex-col gap-3 relative overflow-hidden">
+            ${isHighlight ? `<div class="absolute top-0 right-0 bg-navy text-white text-[11px] font-semibold px-3 py-1 rounded-bl-xl">${escapeHTML(item.badge)}</div>` : ''}
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 ${isHighlight ? 'pr-20' : ''}">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">${escapeHTML(item.day)}</span>
+                <h3 class="text-lg font-bold text-navy">${escapeHTML(item.date)} ${escapeHTML(item.title)}</h3>
+              </div>
+              ${!isHighlight && item.badge ? `<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">${escapeHTML(item.badge)}</span>` : ''}
+            </div>
+            <div class="space-y-3">
+              ${renderSlotList(item, 'morningItems', item.morningItems || [])}
+              ${renderSlotList(item, 'eveningItems', item.eveningItems || [])}
+            </div>
+            <div class="itin-day-footer pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+              <span>${item.updated_by ? '更新：' + escapeHTML(item.updated_by) : '預設行程'}</span>
+              <button type="button" data-itin-del="${escapeHTML(item.id)}" class="itin-edit-ctrl text-rose-600 hover:underline">刪整天</button>
+            </div>
+          </article>`;
+      }).join('');
+
+      // Bind quick add, edit, delete entry, delete day
+      grid.querySelectorAll('[data-quick-add]').forEach(btn => btn.addEventListener('click', () => {
+        const target = itineraryItems.find(x => String(x.id) === String(btn.dataset.quickAdd));
+        if (target) openQuickAddModal(target, btn.dataset.slot);
+      }));
+      grid.querySelectorAll('[data-entry-edit]').forEach(btn => btn.addEventListener('click', () => openEntryEditModal(btn.dataset.entryEdit, btn.dataset.slot, btn.dataset.eid)));
+      grid.querySelectorAll('[data-entry-del]').forEach(btn => btn.addEventListener('click', () => {
+        const target = itineraryItems.find(x => String(x.id) === String(btn.dataset.entryDel));
+        if (!target) return;
+        const cur = (target[btn.dataset.slot] || []).find(e => e.id === btn.dataset.eid);
+        if (!confirm(`確定只刪除「${cur ? cur.text : '這條項目'}」？`)) return;
+        target[btn.dataset.slot] = (target[btn.dataset.slot] || []).filter(e => e.id !== btn.dataset.eid);
+        _lastItineraryEditAt = Date.now();
+        persistDay(target, '已刪除該條行程');
+      }));
+      grid.querySelectorAll('[data-itin-del]').forEach(btn => btn.addEventListener('click', async () => {
+        const id = btn.dataset.itinDel;
+        const target = itineraryItems.find(x => x.id === id);
+        if (!confirm(`確定只刪除「${target ? target.day + ' ' + target.date : '這一天'}」整天行程？`)) return;
+        if (PREVIEW_MODE) { showToast('瀏覽模式已鎖定行程修改'); return; }
+        _lastItineraryEditAt = Date.now();
+        itineraryItems = itineraryItems.filter(x => x.id !== id);
+        saveItineraryLocalCache();
+        renderItinerary();
+        await postItinerary({ action: 'itinerary_delete', id: String(id) });
+        showToast('已刪除整天行程');
+      }));
+
+      // Unified container drag-and-drop sorting & cross-slot / cross-day moving
+      let _dragPayload = null;
+      let _dropIndicator = document.getElementById('itin-drop-indicator');
+      if (!_dropIndicator) {
+        _dropIndicator = document.createElement('div');
+        _dropIndicator.id = 'itin-drop-indicator';
+        _dropIndicator.className = 'itin-drop-indicator';
+        document.body.appendChild(_dropIndicator);
+      }
+      const hideDropIndicator = () => {
+        if (_dropIndicator) _dropIndicator.style.display = 'none';
+        grid.querySelectorAll('.is-drag-over').forEach(el => el.classList.remove('is-drag-over'));
+      };
+      const computeInsertPosition = (zone, clientY) => {
+        const rows = [...zone.querySelectorAll('.itin-entry-row')];
+        const zRect = zone.getBoundingClientRect();
+        if (!rows.length) return { insertIdx: 0, lineLeft: zRect.left, lineWidth: zRect.width, lineTop: zRect.top + zRect.height / 2 };
+        let insertIdx = rows.length;
+        let lineTop = rows[rows.length - 1].getBoundingClientRect().bottom + 3;
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i].getBoundingClientRect();
+          if (clientY < r.top + r.height / 2) { insertIdx = i; lineTop = r.top - 3; break; }
+        }
+        return { insertIdx, lineLeft: zRect.left, lineWidth: zRect.width, lineTop };
+      };
+      grid.querySelectorAll('.itin-entry-row').forEach(row => {
+        row.addEventListener('dragstart', ev => {
+          if (PREVIEW_MODE) { ev.preventDefault(); return; }
+          _dragPayload = { dayId: row.dataset.dayId, slotKey: row.dataset.slot, eid: row.dataset.eid };
+          row.classList.add('is-dragging');
+        });
+        row.addEventListener('dragend', () => {
+          grid.querySelectorAll('.is-dragging').forEach(el => el.classList.remove('is-dragging'));
+          hideDropIndicator(); _dragPayload = null;
+        });
+      });
+      grid.querySelectorAll('.itin-slot-list').forEach(zone => {
+        zone.addEventListener('dragover', ev => {
+          if (!_dragPayload || PREVIEW_MODE) return;
+          ev.preventDefault();
+          const pos = computeInsertPosition(zone, ev.clientY);
+          grid.querySelectorAll('.is-drag-over').forEach(el => el.classList.toggle('is-drag-over', el === zone));
+          _dropIndicator.style.display = 'block';
+          _dropIndicator.style.left = `${pos.lineLeft}px`;
+          _dropIndicator.style.width = `${pos.lineWidth}px`;
+          _dropIndicator.style.top = `${pos.lineTop}px`;
+        });
+        zone.addEventListener('dragleave', ev => {
+          if (!zone.contains(ev.relatedTarget)) { zone.classList.remove('is-drag-over'); hideDropIndicator(); }
+        });
+        zone.addEventListener('drop', ev => {
+          if (!_dragPayload || PREVIEW_MODE) return;
+          ev.preventDefault(); ev.stopPropagation();
+          const payload = _dragPayload;
+          const pos = computeInsertPosition(zone, ev.clientY);
+          const dstDayId = zone.dataset.dayId, dstSlotKey = zone.dataset.slot;
+          hideDropIndicator(); _dragPayload = null;
+          const srcDay = itineraryItems.find(x => String(x.id) === String(payload.dayId));
+          const dstDay = itineraryItems.find(x => String(x.id) === String(dstDayId));
+          if (!srcDay || !dstDay) return;
+          const srcArr = [...(srcDay[payload.slotKey] || [])];
+          const srcIdx = srcArr.findIndex(e => String(e.id) === String(payload.eid));
+          if (srcIdx === -1) return;
+          const [movedItem] = srcArr.splice(srcIdx, 1);
+          if (String(payload.dayId) === String(dstDayId) && payload.slotKey === dstSlotKey) {
+            let insertIdx = pos.insertIdx;
+            if (srcIdx < insertIdx) insertIdx -= 1;
+            srcArr.splice(Math.max(0, Math.min(insertIdx, srcArr.length)), 0, movedItem);
+            srcDay[payload.slotKey] = srcArr;
+            persistDay(srcDay, '已拖拉調整順序');
+          } else {
+            srcDay[payload.slotKey] = srcArr;
+            const dstArr = [...(dstDay[dstSlotKey] || [])];
+            dstArr.splice(Math.max(0, Math.min(pos.insertIdx, dstArr.length)), 0, movedItem);
+            dstDay[dstSlotKey] = dstArr;
+            persistDay(dstDay, '已拖拉搬移行程');
+          }
+        });
+      });
+    }
+
+    document.getElementById('reload-itinerary-btn')?.addEventListener('click', () => {
+      _lastItineraryEditAt = 0;
+      loadItinerary(false);
+    });
+    document.getElementById('export-itinerary-csv')?.addEventListener('click', () => {
+      const rows = [['Day','日期','標題','白天','晚上'], ...itineraryItems.map(i => [
+        i.day, i.date, i.title,
+        (i.morningItems || []).map(e => `[${e.type}] ${e.text}`).join(' / '),
+        (i.eveningItems || []).map(e => `[${e.type}] ${e.text}`).join(' / ')
+      ])];
+      downloadFile('itinerary.csv', rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n'), 'text/csv');
+    });
+
+    // ==================== 2. 餐廳資訊與直接記帳彈窗 (place-info-modal) ====================
+    let _piExpenseMode = 'personal';
+    function openPlaceInfoModal(entryText) {
+      const place = findMatchingPlace(entryText);
+      const modal = document.getElementById('place-info-modal');
+      if (!modal) return;
+      const cleanName = place ? place.name : String(entryText || '').trim();
+      const area = place ? place.area : '東京';
+      const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cleanName + ' 東京 ' + area)}`;
+      document.getElementById('pi-badge').textContent = place ? `${place.cat} · ${place.proximity}` : '自訂餐廳／地點';
+      document.getElementById('pi-title').textContent = cleanName;
+      document.getElementById('pi-sub').textContent = place ? `${place.area} · ${place.price}` : '未收錄於內建清單，仍可開啟地圖搜尋';
+      document.getElementById('pi-body').innerHTML = place ? `
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-xl bg-slate-50 p-2 border border-slate-200/70"><div class="text-[11px] text-slate-500">Google 星等</div><div class="text-sm font-bold text-navy">★ ${place.rating.toFixed(1)} (${place.reviews.toLocaleString()})</div></div>
+          <div class="rounded-xl bg-slate-50 p-2 border border-slate-200/70"><div class="text-[11px] text-slate-500">調整評分</div><div class="text-sm font-bold text-emerald-700">${place.adjRating.toFixed(2)}</div></div>
+          <div class="rounded-xl bg-slate-50 p-2 border border-slate-200/70"><div class="text-[11px] text-slate-500">可靠度</div><div class="text-sm font-bold text-navy">${place.reliability}%</div></div>
+        </div>
+        <div class="rounded-xl bg-amber-50/70 border border-amber-200/80 p-3 space-y-1 text-xs">
+          <div><strong class="text-amber-950">招牌／備註：</strong>${escapeHTML(place.note)}</div>
+          <div><strong class="text-amber-950">公休／訂位：</strong>${escapeHTML(place.closed)} ｜ ${escapeHTML(place.booking)}</div>
+          <div><strong class="text-amber-950">付款：</strong>${place.cash ? '現金限定 ⚠️' : '一般（可依現場為準）'}</div>
+        </div>` : `<div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-600">手動輸入項目，可直接開啟地圖或前往美食清單搜尋。</div>`;
+
+      document.getElementById('pi-maps').href = mapsUrl;
+      document.getElementById('pi-copy').onclick = () => copyText(cleanName);
+      document.getElementById('pi-jump-dir').onclick = () => {
+        closePlaceInfoModal();
+        document.querySelector('.tab-btn[data-tab="directory"]')?.click();
+        const s = document.getElementById('search-input');
+        if (s) { s.value = cleanName; s.dispatchEvent(new Event('input', { bubbles: true })); }
+      };
+      window._piCurrentName = cleanName;
+      const payerSel = document.getElementById('pi-exp-payer');
+      if (payerSel) {
+        payerSel.innerHTML = sharedPeople.length
+          ? sharedPeople.map(n => `<option value="${escapeHTML(n)}" ${n===activeUser?'selected':''}>${escapeHTML(n)}</option>`).join('')
+          : '<option value="我">我</option>';
+      }
+      const d = new Date();
+      document.getElementById('pi-exp-date').value = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      document.getElementById('pi-exp-amount').value = '';
+      if (place && place.cash) document.getElementById('pi-exp-pay').value = '現金';
+      setPiExpenseMode('personal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    function setPiExpenseMode(mode) {
+      _piExpenseMode = mode === 'shared' ? 'shared' : 'personal';
+      document.getElementById('pi-mode-shared').className = _piExpenseMode === 'shared' ? 'px-2 py-0.5 font-semibold bg-navy text-white' : 'px-2 py-0.5 font-medium text-slate-600';
+      document.getElementById('pi-mode-personal').className = _piExpenseMode === 'personal' ? 'px-2 py-0.5 font-semibold bg-navy text-white' : 'px-2 py-0.5 font-medium text-slate-600';
+      document.getElementById('pi-payer-wrap').classList.toggle('hidden', _piExpenseMode !== 'shared');
+      document.getElementById('pi-paymethod-wrap').classList.toggle('hidden', _piExpenseMode !== 'personal');
+    }
+    function closePlaceInfoModal() {
+      const modal = document.getElementById('place-info-modal');
+      if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+    }
+    document.addEventListener('click', e => {
+      const t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      if (t.closest('#pi-close') || e.target.id === 'place-info-modal') { closePlaceInfoModal(); return; }
+      const trigger = t.closest('[data-place-info]');
+      if (trigger) { openPlaceInfoModal(trigger.dataset.placeInfo || ''); return; }
+      if (t.id === 'pi-mode-shared') { setPiExpenseMode('shared'); return; }
+      if (t.id === 'pi-mode-personal') { setPiExpenseMode('personal'); return; }
+      if (t.id === 'pi-exp-submit') {
+        const itemName = (window._piCurrentName || '').trim();
+        const amount = Number(document.getElementById('pi-exp-amount').value);
+        const currency = document.getElementById('pi-exp-currency').value || 'JPY';
+        const dateVal = document.getElementById('pi-exp-date').value || '';
+        if (!itemName || !(amount > 0)) { showToast('請先輸入有效金額'); return; }
+        if (_piExpenseMode === 'shared') {
+          if (!sharedPeople.length) { showToast('請先新增旅伴身分或成員名單'); return; }
+          const payer = document.getElementById('pi-exp-payer').value || sharedPeople[0];
+          const base = Math.floor((amount / sharedPeople.length) * 100) / 100;
+          const remain = Math.round((amount - base * (sharedPeople.length - 1)) * 100) / 100;
+          const allocations = sharedPeople.map((n, idx) => ({ name: n, amount: idx === sharedPeople.length - 1 ? remain : base }));
+          sharedExpenses.unshift({ id: Date.now(), date: dateVal, category: '餐飲', item: itemName, amount, currency, payer, allocations });
+          localStorage.setItem('jp_shared_expenses_v3', JSON.stringify(sharedExpenses));
+          renderSharedExpenses();
+          showToast(`已記帳（共用）：${itemName} ${currency} ${amount}`);
+        } else {
+          const pay = document.getElementById('pi-exp-pay').value || '現金';
+          const rate = parseFloat(rateInput.value) || 0.215;
+          const jpy = currency === 'TWD' ? Math.round(amount / rate) : amount;
+          const mmdd = dateVal ? dateVal.slice(5).replace('-', '/') : '03/04';
+          expenses.unshift({ id: Date.now(), date: mmdd, cat: '餐飲', desc: itemName, pay, jpy });
+          localStorage.setItem('jp_expenses_v3', JSON.stringify(expenses));
+          renderExpenses();
+          showToast(`已記帳（個人）：${itemName} ¥${jpy}`);
+        }
+        closePlaceInfoModal();
+      }
+    });
+
+    // ==================== 3. 美食與網球店 ====================
+    let starredIds = new Set(JSON.parse(localStorage.getItem('jp_trip_stars') || '[]'));
+    let activeChip = 'ALL', viewMode = 'table', sortKey = 'adjRating', sortAsc = false;
+
+    function getFilteredPlaces() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const cat = document.getElementById('filter-category').value;
+      const prox = document.getElementById('filter-proximity').value;
+      return PLACES.filter(p => {
+        if (activeChip === 'MAIN_ROUTE' && p.offRoute) return false;
+        if (activeChip === 'TENNIS' && p.cat !== '網球裝備/用品店') return false;
+        if (activeChip === 'BOOKING' && !p.needBooking) return false;
+        if (activeChip === 'CASH' && !p.cash) return false;
+        if (activeChip === 'NEAR' && p.proximity !== '行程附近') return false;
+        if (activeChip === 'FAR' && p.proximity !== '非主線/需繞道') return false;
+        if (activeChip === 'STARRED' && !starredIds.has(p.id)) return false;
+        if (cat !== 'ALL' && p.cat !== cat) return false;
+        if (prox !== 'ALL' && p.proximity !== prox) return false;
+        if (q && !`${p.name} ${p.area} ${p.cat} ${p.note} ${p.closed}`.toLowerCase().includes(q)) return false;
+        return true;
+      }).sort((a, b) => sortAsc ? a[sortKey] - b[sortKey] : b[sortKey] - a[sortKey]);
+    }
+
+    function renderDirectory() {
+      const list = getFilteredPlaces();
+      document.getElementById('directory-count').textContent = `顯示 ${list.length} 筆結果（已收藏 ${starredIds.size} 筆）`;
+      document.getElementById('directory-table-wrap').classList.toggle('hidden', viewMode !== 'table');
+      document.getElementById('directory-card-wrap').classList.toggle('hidden', viewMode === 'table');
+      document.getElementById('directory-card-wrap').classList.toggle('grid', viewMode !== 'table');
+
+      document.getElementById('directory-tbody').innerHTML = list.map(p => {
+        const isStar = starredIds.has(p.id);
+        const isTennis = p.cat === '網球裝備/用品店';
+        const rowClass = p.isGoldTier ? 'is-gold-tier' : (p.isHiddenGem ? 'is-hidden-gem' : (p.isClassicPopular ? 'is-classic-popular' : 'hover:bg-slate-50'));
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name + ' 東京 ' + p.area)}`;
+        const mapForPlace = userRatings[p.id] || {};
+        const myScore = activeUser ? (mapForPlace[activeUser] || 0) : 0;
+        const tags = Object.entries(mapForPlace).map(([u, s]) =>
+          `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-semibold ${u === activeUser ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-700'}">${escapeHTML(u)} ${s}★</span>`
+        ).join(' ');
+        const starsHtml = [1, 2, 3, 4, 5].map(s =>
+          `<button type="button" data-rate-pid="${p.id}" data-rate-val="${s}" class="text-sm leading-none ${s <= myScore ? 'text-amber-400' : 'text-slate-300 hover:text-amber-300'}" title="以「${escapeHTML(activeUser || '未領取身分')}」評 ${s} 星">★</button>`
+        ).join('');
+
+        return `<tr class="${rowClass}">
+          <td class="py-3 px-2 text-center"><button type="button" data-star="${p.id}" class="text-lg ${isStar ? 'text-amber-400' : 'text-slate-300'}">★</button></td>
+          <td class="py-3 px-3 space-y-1"><span class="inline-block px-2 py-0.5 rounded text-xs ${isTennis ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100 text-slate-700'}">${p.cat}</span><div><span class="px-1.5 py-0.5 rounded text-[11px] font-medium ${p.proximity === '行程附近' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">${p.proximity}</span></div>${p.cash ? `<div><span class="px-1.5 py-0.5 rounded text-[11px] bg-amber-100 text-amber-800">現金</span></div>` : ''}</td>
+          <td class="py-3 px-3"><div class="font-semibold text-navy">${escapeHTML(p.name)}${p.isGoldTier ? '<span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500 text-slate-950">💎 穩健首選</span>' : (p.isHiddenGem ? '<span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-violet-500 text-white">⚡ 潛力好店</span>' : (p.isClassicPopular ? '<span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-orange-500 text-white">🔥 人氣老店</span>' : ''))}</div><div class="text-xs text-slate-500">${escapeHTML(p.area)} · ${p.price}</div></td>
+          <td class="py-3 px-2.5 text-right">${p.rating.toFixed(1)}</td>
+          <td class="py-3 px-2.5 text-right text-slate-600">${p.reviews.toLocaleString()}</td>
+          <td class="py-3 px-2.5 text-right"><span class="px-1.5 py-0.5 rounded text-xs ${p.adjRating >= 4.25 ? 'bg-emerald-100 text-emerald-800 font-semibold' : ''}">${p.adjRating.toFixed(2)}</span></td>
+          <td class="py-3 px-2.5 text-right"><span class="px-1.5 py-0.5 rounded text-xs ${p.reliability >= 55 ? 'bg-emerald-100 text-emerald-800 font-semibold' : ''}">${p.reliability}%</span></td>
+          <td class="py-2.5 px-2 text-center align-middle whitespace-nowrap"><div class="flex items-center justify-center gap-0.5">${starsHtml}</div><div class="flex flex-wrap justify-center gap-1 mt-1">${tags || '<span class="text-[10px] text-slate-400">尚無評分</span>'}</div></td>
+          <td class="py-3 px-3 text-xs text-slate-600"><div class="text-slate-800 font-medium">${escapeHTML(p.note)}</div><div>${p.closed}｜${p.booking}</div></td>
+          <td class="py-3 px-3 text-center whitespace-nowrap space-y-1"><div><a href="${mapsUrl}" target="_blank" class="inline-block px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-navy">📍 地圖</a></div><div><button type="button" data-copy="${escapeHTML(p.name)}" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs text-slate-600">複製</button></div></td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('directory-card-wrap').innerHTML = list.map(p => {
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name + ' 東京 ' + p.area)}`;
+        return `<div class="bg-white rounded-2xl border ${p.isGoldTier ? 'border-amber-400' : 'border-slate-200'} shadow-sm p-4 flex flex-col justify-between gap-2"><div><div class="flex justify-between"><h3 class="font-bold text-navy">${escapeHTML(p.name)}</h3><button type="button" data-star="${p.id}" class="${starredIds.has(p.id) ? 'text-amber-400' : 'text-slate-300'}">★</button></div><div class="text-xs text-slate-500">${p.area} · ★${p.rating} · 可靠度 ${p.reliability}%</div><p class="text-xs text-slate-600 mt-1">${escapeHTML(p.note)}</p></div><a href="${mapsUrl}" target="_blank" class="text-center py-1.5 rounded-lg bg-navy text-white text-xs">📍 開啟地圖</a></div>`;
+      }).join('');
+
+      document.querySelectorAll('[data-star]').forEach(btn => btn.addEventListener('click', () => {
+        const id = Number(btn.dataset.star);
+        starredIds.has(id) ? starredIds.delete(id) : starredIds.add(id);
+        localStorage.setItem('jp_trip_stars', JSON.stringify([...starredIds]));
+        renderDirectory();
+      }));
+      document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', () => copyText(btn.dataset.copy)));
+      document.querySelectorAll('[data-rate-pid]').forEach(btn => btn.addEventListener('click', () => {
+        const pid = Number(btn.dataset.ratePid), val = Number(btn.dataset.rateVal);
+        const cur = (userRatings[pid] && activeUser) ? userRatings[pid][activeUser] : 0;
+        saveUserRating(pid, cur === val ? 0 : val);
+      }));
+    }
+
+    document.querySelectorAll('.chip-btn').forEach(btn => btn.addEventListener('click', () => {
+      activeChip = btn.dataset.chip;
+      document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('chip-active'));
+      btn.classList.add('chip-active'); renderDirectory();
+    }));
+    ['search-input', 'filter-category', 'filter-proximity'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderDirectory);
+      document.getElementById(id).addEventListener('change', renderDirectory);
+    });
+    document.querySelectorAll('th[data-sort]').forEach(th => th.addEventListener('click', () => {
+      sortAsc = sortKey === th.dataset.sort ? !sortAsc : false; sortKey = th.dataset.sort; renderDirectory();
+    }));
+    document.getElementById('view-table-btn').addEventListener('click', () => { viewMode = 'table'; renderDirectory(); });
+    document.getElementById('view-card-btn').addEventListener('click', () => { viewMode = 'card'; renderDirectory(); });
+
+    function renderTennis() {
+      document.getElementById('tennis-grid').innerHTML = PLACES.filter(p => p.cat === '網球裝備/用品店').map(p => {
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name + ' 東京 ' + p.area)}`;
+        return `<div class="bg-white rounded-2xl border border-indigo-100 shadow-sm p-4 flex flex-col justify-between gap-3"><div><div class="flex justify-between"><h3 class="font-bold text-navy">${escapeHTML(p.name)}</h3><span class="text-xs px-2 py-0.5 rounded bg-slate-100">★ ${p.rating.toFixed(1)}</span></div><p class="text-xs text-slate-500 mt-1">${escapeHTML(p.area)} · ${p.price} · 可靠度 ${p.reliability}%</p><p class="text-sm text-slate-600 mt-2">${escapeHTML(p.note)}</p></div><a href="${mapsUrl}" target="_blank" class="text-center py-1.5 rounded-lg bg-navy text-white text-xs font-medium">📍 開啟地圖</a></div>`;
+      }).join('');
+    }
+
+    function renderTea() {
+      const grid = document.getElementById('tea-grid');
+      if (!grid) return;
+      grid.innerHTML = TEA_PLACES.map(p => {
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name + ' 東京 ' + p.area)}`;
+        return `<div class="bg-white rounded-2xl border border-emerald-100 shadow-sm p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-start justify-between gap-2"><h3 class="font-bold text-navy leading-snug">${escapeHTML(p.name)}</h3><span class="shrink-0 text-xs px-2 py-0.5 rounded bg-slate-100">★ ${p.rating.toFixed(1)}</span></div>
+            <p class="text-xs text-slate-500 mt-1">${escapeHTML(p.area)} · ${escapeHTML(p.price)}</p>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-medium">⏱ ${escapeHTML(p.duration)}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-medium">${escapeHTML(p.booking)}</span>
+            </div>
+            <p class="text-sm text-slate-600 mt-2.5">${escapeHTML(p.note)}</p>
+          </div>
+          <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="text-center py-1.5 rounded-lg bg-navy text-white text-xs font-medium">📍 開啟地圖</a>
+        </div>`;
+      }).join('');
+    }
+
+    // ==================== 4. 行前 Checklist（40項 + 記錄更新者） ====================
+    let checklist = JSON.parse(localStorage.getItem('jp_checklist_v4') || 'null') || [{"id": "chk_001", "category": "證件與入境", "label": "確認護照效期（需滿 6 個月以上）及護照資料", "checked": false, "updated_by": ""}, {"id": "chk_002", "category": "證件與入境", "label": "填寫 Visit Japan Web 並截圖 QR Code", "checked": false, "updated_by": ""}, {"id": "chk_003", "category": "證件與入境", "label": "護照、身分證及重要文件影本/雲端備份", "checked": false, "updated_by": ""}, {"id": "chk_004", "category": "證件與入境", "label": "確認旅遊平安險及海外醫療/滑雪保障", "checked": false, "updated_by": ""}, {"id": "chk_005", "category": "機票與住宿", "label": "確認去程 3/4 02:30 → 06:35／回程 3/8 22:05 → 3/9 01:25 航班時間", "checked": false, "updated_by": ""}, {"id": "chk_006", "category": "機票與住宿", "label": "確認航空公司行李額度及報到規定（含雪具/大型行李）", "checked": false, "updated_by": ""}, {"id": "chk_007", "category": "機票與住宿", "label": "確認東京市區與雪場飯店訂房日期、入住人及付款資訊", "checked": false, "updated_by": ""}, {"id": "chk_008", "category": "機票與住宿", "label": "保存飯店日英文地址、入住及退房時間", "checked": false, "updated_by": ""}, {"id": "chk_009", "category": "機票與住宿", "label": "確認飯店寄放行李及延遲入住規定", "checked": false, "updated_by": ""}, {"id": "chk_010", "category": "交通與票券", "label": "確認 3/5 前往滑雪場之新幹線/接駁車票", "checked": false, "updated_by": ""}, {"id": "chk_011", "category": "交通與票券", "label": "確認 3/6 滑雪結束返回東京市區之車票", "checked": false, "updated_by": ""}, {"id": "chk_012", "category": "交通與票券", "label": "保存 3/7 演唱會門票（App 電子票/實體票）及入場規定", "checked": false, "updated_by": ""}, {"id": "chk_013", "category": "交通與票券", "label": "確認演唱會場館位置、開場時間及散場交通", "checked": false, "updated_by": ""}, {"id": "chk_014", "category": "交通與票券", "label": "確認成田/羽田機場往返市區交通（N'EX/Skyliner/利木津）", "checked": false, "updated_by": ""}, {"id": "chk_015", "category": "交通與票券", "label": "確認 3/8 行李寄放、領取時間及前往機場預留時間", "checked": false, "updated_by": ""}, {"id": "chk_016", "category": "金錢與網路", "label": "準備日幣現金及小額鈔票/硬幣", "checked": false, "updated_by": ""}, {"id": "chk_017", "category": "金錢與網路", "label": "確認信用卡海外回饋、開通國外交易及備用卡片", "checked": false, "updated_by": ""}, {"id": "chk_018", "category": "金錢與網路", "label": "設定 Apple Pay Suica / Pasmo 並確認儲值", "checked": false, "updated_by": ""}, {"id": "chk_019", "category": "金錢與網路", "label": "購買日本 eSIM／SIM 並確認啟用方式", "checked": false, "updated_by": ""}, {"id": "chk_020", "category": "金錢與網路", "label": "準備行動電源、充電線及多孔充電器（日本雙平腳）", "checked": false, "updated_by": ""}, {"id": "chk_021", "category": "餐廳與行程", "label": "確認東京必吃餐廳訂位（叙々苑、六歌仙、今半等）", "checked": false, "updated_by": ""}, {"id": "chk_022", "category": "餐廳與行程", "label": "確認餐廳營業時間、公休日及取消規定", "checked": false, "updated_by": ""}, {"id": "chk_023", "category": "餐廳與行程", "label": "確認 3/5-3/6 滑雪場內午餐與越後湯澤晚餐安排", "checked": false, "updated_by": ""}, {"id": "chk_024", "category": "餐廳與行程", "label": "確認 3/7 演唱會當天餐飲及周邊購買時間", "checked": false, "updated_by": ""}, {"id": "chk_025", "category": "餐廳與行程", "label": "確認每日景點順序、地址及電車路線", "checked": false, "updated_by": ""}, {"id": "chk_026", "category": "餐廳與行程", "label": "確認東京網球店（Windsor、Tennis Support Center）營業時間", "checked": false, "updated_by": ""}, {"id": "chk_027", "category": "滑雪與裝備", "label": "確認雪場租借預約（雪板、雪鞋、雪衣褲、安全帽）", "checked": false, "updated_by": ""}, {"id": "chk_028", "category": "滑雪與裝備", "label": "準備雪鏡、防水手套、毛帽及脖圍", "checked": false, "updated_by": ""}, {"id": "chk_029", "category": "滑雪與裝備", "label": "準備排汗內衣、中層保暖及厚長雪襪", "checked": false, "updated_by": ""}, {"id": "chk_030", "category": "行李與裝備", "label": "準備換洗衣物、內衣褲及日常保暖外套", "checked": false, "updated_by": ""}, {"id": "chk_031", "category": "行李與裝備", "label": "準備舒適步行鞋及個人盥洗/保濕用品", "checked": false, "updated_by": ""}, {"id": "chk_032", "category": "行李與裝備", "label": "確認行李箱尺寸、重量及液體攜帶限制", "checked": false, "updated_by": ""}, {"id": "chk_033", "category": "健康與安全", "label": "準備常備藥、感冒藥、腸胃藥、痠痛貼布及暈車藥", "checked": false, "updated_by": ""}, {"id": "chk_034", "category": "健康與安全", "label": "保存飯店日英文地址及緊急聯絡資訊", "checked": false, "updated_by": ""}, {"id": "chk_035", "category": "健康與安全", "label": "確認日本緊急電話（110/119）及駐日代表處聯絡方式", "checked": false, "updated_by": ""}, {"id": "chk_036", "category": "健康與安全", "label": "確認護照/錢包防丟及遺失應變方式", "checked": false, "updated_by": ""}, {"id": "chk_037", "category": "出發前檢查", "label": "確認東京與滑雪場天氣預報及雪況", "checked": false, "updated_by": ""}, {"id": "chk_038", "category": "出發前檢查", "label": "確認所有機票、住宿、車票、演唱會及餐廳預約截圖", "checked": false, "updated_by": ""}, {"id": "chk_039", "category": "出發前檢查", "label": "確認手機、行動電源及耳機充飽電", "checked": false, "updated_by": ""}, {"id": "chk_040", "category": "出發前檢查", "label": "確認護照、錢包、手機、演唱會門票及前往機場交通", "checked": false, "updated_by": ""}];
+    function renderChecklist() {
+      const done = checklist.filter(i => i.checked).length;
+      const pct = checklist.length ? Math.round((done / checklist.length) * 100) : 0;
+      document.getElementById('checklist-percent').textContent = pct + '%';
+      document.getElementById('checklist-bar').style.width = pct + '%';
+      document.getElementById('checklist-count').textContent = `已完成 ${done} / ${checklist.length} 項`;
+      document.getElementById('checklist-container').innerHTML = checklist.length ? checklist.map(item => `
+        <div class="flex items-start gap-3 p-4 rounded-2xl border ${item.checked ? 'bg-emerald-50/70 border-emerald-200' : 'bg-white border-slate-200 shadow-sm'}">
+          <input type="checkbox" data-chk="${escapeHTML(item.id)}" ${item.checked ? 'checked' : ''} class="mt-1 w-5 h-5 rounded text-emerald-600 shrink-0" />
+          <div class="min-w-0 flex-1">
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${escapeHTML(item.category)}</span>
+            <div class="font-semibold text-sm mt-1 ${item.checked ? 'line-through text-slate-400' : 'text-navy'}">${escapeHTML(item.label)}</div>
+            ${item.updated_by ? `<div class="text-[10px] text-slate-400 mt-1">最後更新：${escapeHTML(item.updated_by)}</div>` : ''}
+          </div>
+          <button type="button" data-chk-del="${escapeHTML(item.id)}" class="px-2.5 py-1.5 rounded-lg border border-rose-200 text-rose-600 text-xs">刪除</button>
+        </div>`).join('') : '<div class="md:col-span-2 text-center text-sm text-slate-400 bg-white rounded-2xl border border-dashed border-slate-300 p-8">尚無項目</div>';
+      document.querySelectorAll('[data-chk]').forEach(cb => cb.addEventListener('change', () => {
+        const it = checklist.find(x => x.id === cb.dataset.chk);
+        if (it) { it.checked = cb.checked; it.updated_by = activeUser || '旅伴'; }
+        localStorage.setItem('jp_checklist_v4', JSON.stringify(checklist)); renderChecklist();
+        postChecklist({ action: 'toggle', id: it.id, checked: it.checked });
+      }));
+      document.querySelectorAll('[data-chk-del]').forEach(b => b.addEventListener('click', () => {
+        if (!confirm('確定刪除此項目？')) return;
+        const delId = b.dataset.chkDel;
+        checklist = checklist.filter(x => x.id !== delId);
+        localStorage.setItem('jp_checklist_v4', JSON.stringify(checklist)); renderChecklist();
+        postChecklist({ action: 'delete', id: delId });
+      }));
+    }
+    document.getElementById('checklist-add-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const newChk = { id: 'chk_' + Date.now(), category: document.getElementById('checklist-category').value.trim() || '行前', label: document.getElementById('checklist-label').value.trim(), checked: false, updated_by: activeUser || '旅伴' };
+      checklist.unshift(newChk);
+      localStorage.setItem('jp_checklist_v4', JSON.stringify(checklist)); document.getElementById('checklist-label').value = ''; renderChecklist();
+      postChecklist({ action: 'add', ...newChk }); showToast('已新增');
+    });
+    const COMPACT_TOKYO_CHECKLIST = [
+      ['證件與入境', '確認護照效期（需滿 6 個月以上）'],
+      ['證件與入境', '填寫 Visit Japan Web 並截圖 QR Code'],
+      ['證件與入境', '旅遊平安險及海外醫療／滑雪保障'],
+      ['機票與住宿', '確認去程 3/4 02:30 → 06:35／回程 3/8 22:05 → 3/9 01:25 航班'],
+      ['機票與住宿', '確認東京市區與雪場飯店訂房及地址'],
+      ['交通與票券', '確認 3/5–3/6 滑雪場交通與車票'],
+      ['交通與票券', '保存 3/7 演唱會電子／實體門票與開場時間'],
+      ['金錢與網路', '準備日幣現金及信用卡／Apple Pay Suica'],
+      ['金錢與網路', '購買並開通日本 eSIM／SIM 卡'],
+      ['滑雪與裝備', '確認雪具租借預約與護具（雪鏡、手套、毛帽、厚襪）'],
+      ['健康與安全', '準備常備藥、腸胃藥、痠痛貼布及暈車藥'],
+      ['出發前檢查', '確認行動電源、充電線與多孔充電器充飽電']
+    ];
+    document.getElementById('apply-compact-checklist')?.addEventListener('click', async () => {
+      if (!confirm('要將精簡版東京必備項目批次補齊到共用 Checklist 嗎？')) return;
+      for (const [category, label] of COMPACT_TOKYO_CHECKLIST) {
+        if (checklist.some(x => x.label === label)) continue;
+        const newChk = { id: 'chk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), category, label, checked: false, updated_by: activeUser || '旅伴' };
+        checklist.unshift(newChk);
+        await postChecklist({ action: 'add', ...newChk });
+      }
+      localStorage.setItem('jp_checklist_v4', JSON.stringify(checklist));
+      renderChecklist();
+      showToast('精簡版清單已補齊');
+    });
+    document.getElementById('reload-checklist-btn')?.addEventListener('click', () => loadChecklist(false));
+    document.getElementById('export-checklist-json').addEventListener('click', () => downloadFile('Checklist.json', JSON.stringify(checklist, null, 2), 'application/json'));
+    document.getElementById('export-checklist-csv').addEventListener('click', () => {
+      const rows = [['id','category','label','checked','updated_by','updated_at'], ...checklist.map(i => [i.id, i.category, i.label, i.checked ? 'TRUE' : 'FALSE', i.updated_by || '', ''])];
+      downloadFile('Checklist.csv', rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n'), 'text/csv');
+    });
+
+    // ==================== 5. 共用花費 + 個人記帳（完整還原結算與轉帳建議） ====================
+    let sharedExpenses = JSON.parse(localStorage.getItem('jp_shared_expenses_v3') || '[]');
+    const today = new Date();
+    document.getElementById('shared-date').value = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+    const rateInput = document.getElementById('exchange-rate');
+    rateInput.value = parseFloat(localStorage.getItem('jp_trip_rate')) || 0.215;
+
+    function syncSharedActivePeople() {
+      const set = new Set(sharedPeople);
+      sharedActivePeople = sharedActivePeople.filter(n => set.has(n));
+      if (!sharedActivePeople.length && sharedPeople.length) sharedActivePeople = [...sharedPeople];
+    }
+    function getSelectedSplitPeople() {
+      const checks = [...document.querySelectorAll('.shared-split-check')];
+      if (!checks.length) return [...sharedActivePeople];
+      return checks.filter(c => c.checked).map(c => c.dataset.person);
+    }
+    function renderSharedPeople() {
+      syncSharedActivePeople();
+      const payer = document.getElementById('shared-payer');
+      const prev = payer.value;
+      payer.innerHTML = sharedPeople.length ? sharedPeople.map(n => `<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join('') : '<option value="">請先新增成員</option>';
+      if (prev && sharedPeople.includes(prev)) payer.value = prev;
+      else if (activeUser && sharedPeople.includes(activeUser)) payer.value = activeUser;
+      const peopleInput = document.getElementById('shared-people-input');
+      if (document.activeElement !== peopleInput) peopleInput.value = sharedPeople.join(', ');
+      renderSharedSplitEditor();
+    }
+    function renderSharedSplitEditor() {
+      syncSharedActivePeople();
+      const mode = document.getElementById('shared-split-mode').value;
+      const amount = Math.max(0, Number(document.getElementById('shared-amount').value) || 0);
+      const activeSet = new Set(sharedActivePeople);
+      const activeCount = Math.max(1, sharedActivePeople.length);
+      const eachEqual = amount / activeCount;
+      const defaultRatio = (100 / activeCount).toFixed(2);
+      const sym = document.getElementById('shared-currency').value === 'TWD' ? 'NT$' : '¥';
+      const wrap = document.getElementById('shared-split-rows');
+      if (!sharedPeople.length) {
+        wrap.innerHTML = '<div class="text-xs text-slate-400">尚無旅伴成員，請先於上方輸入名字或領取身分組。</div>';
+        return;
+      }
+      wrap.innerHTML = sharedPeople.map(name => {
+        const checked = activeSet.has(name);
+        const val = mode === 'ratio' ? (checked ? defaultRatio : '0') : mode === 'amount' ? (checked ? eachEqual.toFixed(2) : '0.00') : '';
+        return `<div class="grid grid-cols-[minmax(0,1fr)_120px] items-center gap-2"><label class="inline-flex items-center gap-2 text-sm cursor-pointer select-none"><input type="checkbox" class="shared-split-check rounded text-navy" data-person="${escapeHTML(name)}" ${checked ? 'checked' : ''} /><span>${escapeHTML(name)}</span></label>${mode === 'equal' ? `<span class="text-right text-xs ${checked ? 'text-emerald-700 font-semibold' : 'text-slate-400'}">${checked ? ('均分 ' + sym + eachEqual.toFixed(2)) : '不參與'}</span>` : `<input class="shared-allocation-input w-full rounded-lg border border-slate-300 px-2 py-1.5 text-right text-sm" data-person="${escapeHTML(name)}" type="number" min="0" step="0.01" value="${val}" ${checked ? '' : 'disabled'}>`}</div>`;
+      }).join('');
+      const hint = document.getElementById('shared-split-hint');
+      if (hint) {
+        if (mode === 'equal') hint.textContent = `目前 ${sharedActivePeople.length} 人均分（${sharedActivePeople.join('、') || '無'}），每人約 ${eachEqual.toFixed(2)}。`;
+        else if (mode === 'ratio') hint.textContent = `勾選參與分攤的人員（目前 ${sharedActivePeople.length} 人），比例總和需為 100%。`;
+        else hint.textContent = `勾選參與分攤的人員（目前 ${sharedActivePeople.length} 人），金額總和需等於支出總額。`;
+      }
+      document.querySelectorAll('.shared-split-check').forEach(chk => chk.addEventListener('change', () => {
+        const picked = getSelectedSplitPeople();
+        if (!picked.length) { chk.checked = true; showToast('至少需保留 1 位參與分攤'); return; }
+        sharedActivePeople = picked; renderSharedSplitEditor();
+      }));
+    }
+    function buildSharedAllocations(amount) {
+      const mode = document.getElementById('shared-split-mode').value;
+      const round2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
+      const selected = getSelectedSplitPeople();
+      if (!selected.length) throw new Error('請至少勾選 1 位參與分攤的人員');
+      const selectedSet = new Set(selected);
+      if (mode === 'equal') {
+        const base = Math.floor((amount / selected.length) * 100) / 100;
+        const remain = round2(amount - base * (selected.length - 1));
+        return sharedPeople.map(name => ({ name, amount: !selectedSet.has(name) ? 0 : (name === selected[selected.length - 1] ? remain : base) }));
+      }
+      const values = [...document.querySelectorAll('.shared-allocation-input')].map(x => ({ name: x.dataset.person, value: selectedSet.has(x.dataset.person) ? Number(x.value) : 0 }));
+      const sum = values.reduce((a, x) => a + x.value, 0);
+      if (mode === 'ratio') {
+        if (Math.abs(sum - 100) > 0.01) throw new Error('比例總和必須為 100%');
+        let used = 0;
+        return values.map(x => {
+          if (!selectedSet.has(x.name)) return { name: x.name, amount: 0 };
+          const v = x.name === selected[selected.length - 1] ? round2(amount - used) : round2(amount * x.value / 100);
+          used = round2(used + v);
+          return { name: x.name, amount: v };
+        });
+      }
+      if (Math.abs(sum - amount) > 0.01) throw new Error('分攤金額總和必須等於支出總額');
+      return values.map(x => ({ name: x.name, amount: round2(x.value) }));
+    }
+    function renderSharedExpenses() {
+      const totalJPY = sharedExpenses.filter(e => (e.currency || 'JPY') === 'JPY').reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const totalTWD = sharedExpenses.filter(e => e.currency === 'TWD').reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      document.getElementById('shared-total-jpy').textContent = '¥ ' + totalJPY.toLocaleString(undefined, { maximumFractionDigits: 2 });
+      document.getElementById('shared-total-twd').textContent = 'NT$ ' + totalTWD.toLocaleString(undefined, { maximumFractionDigits: 2 });
+      document.getElementById('shared-expense-count').textContent = sharedExpenses.length;
+      const tbody = document.getElementById('shared-expense-tbody');
+      tbody.innerHTML = sharedExpenses.length ? sharedExpenses.map(e => {
+        const sym = e.currency === 'TWD' ? 'NT$' : '¥';
+        return `<tr><td class="p-3">${escapeHTML(e.date)}</td><td class="p-3">${escapeHTML(e.category)} · ${escapeHTML(e.item)}</td><td class="p-3 font-semibold">${sym} ${Number(e.amount).toLocaleString()}</td><td class="p-3">${escapeHTML(e.payer)}</td><td class="p-3 text-xs">${(e.allocations || []).map(a => `${escapeHTML(a.name)} ${sym} ${Number(a.amount).toFixed(2)}`).join('、')}</td><td class="p-3"><button type="button" data-sdel="${escapeHTML(e.id)}" class="text-rose-600 text-xs">刪除</button></td></tr>`;
+      }).join('') : '<tr><td colspan="6" class="p-6 text-center text-slate-400">尚無共用支出</td></tr>';
+      tbody.querySelectorAll('[data-sdel]').forEach(btn => btn.addEventListener('click', () => {
+        if (!confirm('確定刪除？')) return;
+        const sdelId = btn.dataset.sdel;
+        sharedExpenses = sharedExpenses.filter(x => String(x.id) !== String(sdelId));
+        localStorage.setItem('jp_shared_expenses_v3', JSON.stringify(sharedExpenses));
+        renderSharedExpenses();
+        postSharedExpense({ action: 'expense_delete', id: sdelId });
+      }));
+
+      // Settlement & transfer calculation
+      const trackedNames = [...sharedPeople];
+      sharedExpenses.forEach(e => {
+        if (e.payer && !trackedNames.includes(e.payer)) trackedNames.push(e.payer);
+        (e.allocations || []).forEach(a => { if (a.name && !trackedNames.includes(a.name)) trackedNames.push(a.name); });
+      });
+      const allBalances = [], allTransfers = [];
+      for (const currency of ['JPY', 'TWD']) {
+        const sym = currency === 'TWD' ? 'NT$' : '¥';
+        const list = sharedExpenses.filter(e => (e.currency || 'JPY') === currency);
+        if (!list.length) continue;
+        const paid = Object.fromEntries(trackedNames.map(n => [n, 0]));
+        const owed = Object.fromEntries(trackedNames.map(n => [n, 0]));
+        list.forEach(e => {
+          if (paid[e.payer] !== undefined) paid[e.payer] += Number(e.amount) || 0;
+          (e.allocations || []).forEach(a => { if (owed[a.name] !== undefined) owed[a.name] += Number(a.amount) || 0; });
+        });
+        const balances = trackedNames.map(name => ({ name, net: paid[name] - owed[name], currency, sym }));
+        allBalances.push(...balances);
+        const debtors = balances.filter(b => b.net < -0.01).map(b => ({ name: b.name, amt: -b.net })).sort((a, b) => b.amt - a.amt);
+        const creditors = balances.filter(b => b.net > 0.01).map(b => ({ name: b.name, amt: b.net })).sort((a, b) => b.amt - a.amt);
+        let di = 0, ci = 0;
+        while (di < debtors.length && ci < creditors.length) {
+          const pay = Math.min(debtors[di].amt, creditors[ci].amt);
+          allTransfers.push(`${escapeHTML(debtors[di].name)} → ${escapeHTML(creditors[ci].name)}：${sym} ${pay.toFixed(2)}`);
+          debtors[di].amt -= pay; creditors[ci].amt -= pay;
+          if (debtors[di].amt < 0.01) di++;
+          if (creditors[ci].amt < 0.01) ci++;
+        }
+      }
+      document.getElementById('shared-settlement').innerHTML = allBalances.length
+        ? allBalances.map(b => `<div class="rounded-xl border border-slate-200 p-3"><div class="font-semibold text-sm">${escapeHTML(b.name)} <span class="text-xs text-slate-500">(${b.currency})</span></div><div class="text-sm font-bold mt-1 ${b.net >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${b.net >= 0 ? '應收' : '應付'} ${b.sym} ${Math.abs(b.net).toFixed(2)}</div></div>`).join('')
+        : '<div class="text-sm text-slate-400">尚無待結算資料</div>';
+      document.getElementById('shared-transfers').innerHTML = allTransfers.length ? allTransfers.map(t => `<div>• ${t}</div>`).join('') : '已結清或尚無待結算資料';
+    }
+    document.getElementById('shared-currency').addEventListener('change', renderSharedSplitEditor);
+    document.getElementById('shared-split-mode').addEventListener('change', renderSharedSplitEditor);
+    document.getElementById('shared-amount').addEventListener('input', () => { if (document.getElementById('shared-split-mode').value === 'equal') renderSharedSplitEditor(); });
+    document.getElementById('save-shared-people').addEventListener('click', () => {
+      const p = document.getElementById('shared-people-input').value.split(',').map(x => x.trim()).filter(Boolean);
+      if (!p.length || new Set(p).size !== p.length) { showToast('請輸入至少 1 位不重複的名稱'); return; }
+      sharedPeople = p; sharedActivePeople = [...p];
+      localStorage.setItem(SHARED_PEOPLE_STORAGE_KEY, JSON.stringify(p));
+      renderSharedPeople(); renderSharedExpenses();
+      postSharedExpense({ action: 'people_save', people: p });
+      showToast('已儲存旅伴名單');
+    });
+    document.getElementById('shared-expense-form').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!sharedPeople.length) { showToast('請先新增旅伴成員'); return; }
+      try {
+        const amount = Number(document.getElementById('shared-amount').value);
+        const allocations = buildSharedAllocations(amount);
+        const newExp = {
+          id: 'exp_' + Date.now(), date: document.getElementById('shared-date').value,
+          category: document.getElementById('shared-category').value,
+          item: document.getElementById('shared-item').value.trim(), amount,
+          currency: document.getElementById('shared-currency').value,
+          payer: document.getElementById('shared-payer').value, split_mode: document.getElementById('shared-split-mode').value, allocations
+        };
+        sharedExpenses.unshift(newExp);
+        localStorage.setItem('jp_shared_expenses_v3', JSON.stringify(sharedExpenses));
+        renderSharedExpenses();
+        postSharedExpense({ action: 'expense_add', ...newExp });
+        document.getElementById('shared-item').value = ''; document.getElementById('shared-amount').value = '';
+        showToast('已新增共用花費');
+      } catch (err) { showToast(err.message); }
+    });
+
+    // Personal Expenses
+    let expenses = JSON.parse(localStorage.getItem('jp_expenses_v3') || '[]');
+    let activePayFilter = 'ALL';
+    function renderExpenses() {
+      const rate = parseFloat(rateInput.value) || 0.215;
+      const tot = expenses.reduce((s, e) => s + Number(e.jpy), 0);
+      const cash = expenses.filter(e => e.pay === '現金').reduce((s, e) => s + Number(e.jpy), 0);
+      document.getElementById('total-jpy').textContent = `¥ ${tot.toLocaleString()}`;
+      document.getElementById('total-twd').textContent = `NT$ ${Math.round(tot * rate).toLocaleString()}`;
+      document.getElementById('sub-cash').textContent = `¥ ${cash.toLocaleString()}`;
+      document.getElementById('sub-noncash').textContent = `¥ ${(tot - cash).toLocaleString()}`;
+      const rows = activePayFilter === 'ALL' ? expenses : expenses.filter(e => e.pay === activePayFilter);
+      document.getElementById('expense-tbody').innerHTML = rows.length ? rows.map(e => `<tr><td class="py-3 px-4">${e.date}</td><td class="py-3 px-4">${e.cat}</td><td class="py-3 px-4 font-medium">${escapeHTML(e.desc)}</td><td class="py-3 px-4 text-xs">${e.pay}</td><td class="py-3 px-4 text-right font-semibold">¥ ${Number(e.jpy).toLocaleString()}</td><td class="py-3 px-4 text-right">NT$ ${Math.round(e.jpy * rate).toLocaleString()}</td><td class="py-3 px-4 text-center"><button type="button" data-edel="${e.id}" class="text-rose-600 text-xs">刪除</button></td></tr>`).join('') : '<tr><td colspan="7" class="py-6 text-center text-slate-400">尚無花費紀錄</td></tr>';
+      document.querySelectorAll('[data-edel]').forEach(b => b.addEventListener('click', () => {
+        expenses = expenses.filter(e => e.id !== Number(b.dataset.edel));
+        localStorage.setItem('jp_expenses_v3', JSON.stringify(expenses)); renderExpenses();
+      }));
+    }
+    rateInput.addEventListener('input', () => { localStorage.setItem('jp_trip_rate', rateInput.value); renderExpenses(); });
+    document.querySelectorAll('.pay-btn').forEach(btn => btn.addEventListener('click', () => {
+      activePayFilter = btn.dataset.pay;
+      document.querySelectorAll('.pay-btn').forEach(b => b.classList.toggle('chip-active', b.dataset.pay === activePayFilter));
+      renderExpenses();
+    }));
+    document.getElementById('expense-form').addEventListener('submit', e => {
+      e.preventDefault();
+      expenses.unshift({ id: Date.now(), date: document.getElementById('exp-date').value, cat: document.getElementById('exp-cat').value, desc: document.getElementById('exp-desc').value.trim(), pay: document.getElementById('exp-pay').value, jpy: parseFloat(document.getElementById('exp-jpy').value) });
+      localStorage.setItem('jp_expenses_v3', JSON.stringify(expenses)); renderExpenses(); e.target.reset();
+    });
+    document.getElementById('export-exp-csv')?.addEventListener('click', () => {
+      const rows = [['日期','分類','品項','付款方式','JPY'], ...expenses.map(e => [e.date, e.cat, e.desc, e.pay, e.jpy])];
+      downloadFile('japan_expenses.csv', rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n'), 'text/csv');
+    });
+    document.getElementById('export-exp-json')?.addEventListener('click', () => downloadFile('japan_expenses.json', JSON.stringify(expenses, null, 2), 'application/json'));
+    document.getElementById('import-exp-json')?.addEventListener('change', async e => {
+      const f = e.target.files?.[0]; if (!f) return;
+      try {
+        const parsed = JSON.parse(await f.text());
+        if (!Array.isArray(parsed)) throw new Error('格式需為陣列');
+        expenses = parsed; localStorage.setItem('jp_expenses_v3', JSON.stringify(expenses)); renderExpenses(); showToast('已還原 JSON');
+      } catch (err) { showToast('還原失敗：' + err.message); } finally { e.target.value = ''; }
+    });
+
+    // ==================== 6. 分類統計摘要 ====================
+    function renderStats() {
+      const cats = ['正餐', '小吃', '咖啡廳', '網球裝備/用品店', '酒吧/餐酒館', '甜點伴手禮'];
+      const colors = ['#1E293B', '#F59E0B', '#059669', '#4F46E5', '#E11D48', '#0284C7'];
+      const stats = cats.map((cat, idx) => {
+        const s = PLACES.filter(p => p.cat === cat);
+        return { cat, count: s.length, avg: s.reduce((a, p) => a + p.rating, 0) / (s.length || 1), color: colors[idx] };
+      });
+      document.getElementById('stats-cards').innerHTML = stats.map(s => `<div class="bg-white rounded-2xl border border-slate-200 p-3.5 text-center"><div class="text-xs text-slate-500">${s.cat}</div><div class="text-2xl font-bold text-navy mt-1">${s.count}</div><div class="text-[11px] text-emerald-700 mt-1">★ ${s.avg.toFixed(2)}</div></div>`).join('');
+      const maxVal = Math.max(...stats.map(s => s.count), 1);
+      const isDark = document.documentElement.classList.contains('dark-mode');
+      const bars = stats.map((s, i) => {
+        const y = i * 44 + 6, w = Math.round((s.count / maxVal) * 280);
+        return `<text x="0" y="${y+20}" font-size="13" fill="${isDark ? '#CBD5E1' : '#334155'}" font-weight="600">${s.cat}</text><rect x="140" y="${y}" width="${Math.max(w,8)}" height="28" rx="6" fill="${s.color}"/><text x="${150+Math.max(w,8)}" y="${y+20}" font-size="13" fill="${isDark ? '#F1F5F9' : '#0F172A'}" font-weight="700">${s.count} 間</text>`;
+      }).join('');
+      document.getElementById('stats-svg-wrap').innerHTML = `<svg viewBox="0 0 500 280" class="w-full max-w-2xl h-auto">${bars}</svg>`;
+    }
+
+    // ==================== 7. 緊急聯絡人（本機儲存） ====================
+    const emergencyKey = 'jp_trip_emergency_contacts';
+    function renderEmergency() {
+      const list = JSON.parse(localStorage.getItem(emergencyKey) || '[]');
+      document.getElementById('emergency-contacts').innerHTML = list.length ? list.map((c, i) => `<div class="flex justify-between items-center rounded-xl border border-slate-200 p-3"><div><div class="font-semibold text-sm">${escapeHTML(c.name)}</div><div class="text-xs text-slate-500">${escapeHTML(c.phone)}</div></div><button type="button" data-edel="${i}" class="text-xs text-rose-600">刪除</button></div>`).join('') : '<p class="text-xs text-slate-400">尚未新增聯絡人</p>';
+      document.querySelectorAll('[data-edel]').forEach(b => b.addEventListener('click', () => {
+        list.splice(Number(b.dataset.edel), 1); localStorage.setItem(emergencyKey, JSON.stringify(list)); renderEmergency();
+      }));
+    }
+    document.getElementById('emergency-contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const list = JSON.parse(localStorage.getItem(emergencyKey) || '[]');
+      list.push({ name: document.getElementById('emergency-contact-name').value.trim(), phone: document.getElementById('emergency-contact-phone').value.trim() });
+      localStorage.setItem(emergencyKey, JSON.stringify(list)); e.target.reset(); renderEmergency();
+    });
+
+    // ==================== 8. 預覽模式 / 深色模式 / 字形大小 ====================
+    let PREVIEW_MODE = localStorage.getItem('jp_trip_preview_mode_v1') === '1';
+    function applyPreviewMode(enabled, notify = false) {
+      PREVIEW_MODE = Boolean(enabled);
+      document.body.classList.toggle('preview-mode', PREVIEW_MODE);
+      try { localStorage.setItem('jp_trip_preview_mode_v1', PREVIEW_MODE ? '1' : '0'); } catch (_) {}
+      const badge = document.getElementById('preview-mode-badge');
+      if (badge) badge.textContent = PREVIEW_MODE ? '瀏覽模式' : '編輯模式';
+      if (notify) showToast(PREVIEW_MODE ? '已切換為瀏覽模式' : '已切換為編輯模式');
+    }
+    document.getElementById('preview-mode-btn')?.addEventListener('click', () => applyPreviewMode(!PREVIEW_MODE, true));
+
+    function applyDarkMode(enabled, notify = false) {
+      const isDark = Boolean(enabled);
+      document.documentElement.classList.toggle('dark-mode', isDark);
+      document.body.classList.toggle('dark-mode', isDark);
+      try { localStorage.setItem('jp_trip_dark_mode_v1', isDark ? '1' : '0'); } catch (_) {}
+      document.getElementById('dark-mode-badge').textContent = isDark ? '淺色' : '深色';
+      renderStats();
+      if (notify) showToast(isDark ? '已切換為深色主題' : '已切換為淺色主題');
+    }
+    document.getElementById('dark-mode-btn')?.addEventListener('click', () => applyDarkMode(!document.body.classList.contains('dark-mode'), true));
+
+    const FONT_SCALE_KEY = 'jp_trip_font_scale_v1';
+    let currentFontScale = Math.min(1.35, Math.max(0.85, parseFloat(localStorage.getItem(FONT_SCALE_KEY) || '1') || 1));
+    function applyFontScale(scale, notify = false) {
+      currentFontScale = Math.min(1.35, Math.max(0.85, Number((Number(scale) || 1).toFixed(2))));
+      document.documentElement.style.setProperty('--font-scale', String(currentFontScale));
+      try { localStorage.setItem(FONT_SCALE_KEY, String(currentFontScale)); } catch (_) {}
+      const pct = Math.round(currentFontScale * 100);
+      document.getElementById('font-scale-badge').textContent = pct + '%';
+      const valEl = document.getElementById('font-scale-value'); if (valEl) valEl.textContent = pct + '%';
+      const slider = document.getElementById('font-scale-slider'); if (slider) slider.value = String(pct);
+      document.querySelectorAll('[data-font-preset]').forEach(btn => {
+        const isMatch = Math.abs(Number(btn.dataset.fontPreset) - currentFontScale) < 0.02;
+        btn.className = isMatch ? 'py-2.5 rounded-xl border border-amber-400 bg-amber-100 text-xs font-bold text-amber-950' : 'py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100';
+      });
+      if (notify) showToast('字形大小：' + pct + '%');
+    }
+    document.addEventListener('click', e => {
+      const t = e.target;
+      if (t.closest('#font-scale-open-btn')) {
+        const m = document.getElementById('font-scale-modal'); applyFontScale(currentFontScale, false);
+        m.classList.remove('hidden'); m.classList.add('flex');
+      } else if (t.closest('#font-scale-close-btn') || t.closest('#font-scale-done-btn') || t.id === 'font-scale-modal') {
+        const m = document.getElementById('font-scale-modal'); m.classList.add('hidden'); m.classList.remove('flex');
+      } else if (t.closest('#font-dec-btn')) applyFontScale(currentFontScale - 0.05, true);
+      else if (t.closest('#font-inc-btn')) applyFontScale(currentFontScale + 0.05, true);
+      else if (t.closest('[data-font-preset]')) applyFontScale(Number(t.closest('[data-font-preset]').dataset.fontPreset), true);
+    });
+    document.addEventListener('input', e => {
+      if (e.target && e.target.id === 'font-scale-slider') applyFontScale(Number(e.target.value) / 100, false);
+    });
+
+    // ==================== 9. 快速新增 / 編輯 / 加一天 Modal（對齊香港版・單一監聽器） ====================
+    function getClosedWarningForPlace(nameOrText) {
+      const place = findMatchingPlace(nameOrText);
+      if (!place) return null;
+      const c = String(place.closed || '');
+      if (/公休|週[一二三四五六日]休|停業|歇業/.test(c)) {
+        return { placeName: place.name, closed: c, cash: Boolean(place.cash) };
+      }
+      return null;
+    }
+
+    function updateClosedWarnBox(boxId, textVal, typeVal) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      if (!textVal || (typeVal !== '餐廳' && !findMatchingPlace(textVal))) { box.classList.add('hidden'); return; }
+      const w = getClosedWarningForPlace(textVal);
+      if (!w) { box.classList.add('hidden'); return; }
+      box.classList.remove('hidden');
+      box.innerHTML = `<strong>⚠️ 營業提醒（${escapeHTML(w.placeName)}）：</strong>${escapeHTML(w.closed)}${w.cash ? ' · 現金限定' : ''}`;
+    }
+
+    function getQaProximity(p) {
+      return p.proximity || '行程附近';
+    }
+    function renderQaSuggestBox(forceAll = false) {
+      const box = document.getElementById('qa-suggest-box');
+      const typeEl = document.getElementById('qa-type');
+      const textEl = document.getElementById('qa-text');
+      const nearChk = document.getElementById('qa-near-only');
+      const tennisChk = document.getElementById('qa-include-tennis');
+      if (!box || !typeEl || !textEl) return;
+      if (typeEl.value !== '餐廳') {
+        box.classList.add('hidden');
+        return;
+      }
+      const q = forceAll ? '' : (textEl.value || '').trim().toLowerCase();
+      const onlyNear = Boolean(nearChk && nearChk.checked);
+      const incTennis = Boolean(tennisChk && tennisChk.checked);
+      const pool = PLACES.filter(p =>
+        (incTennis || p.cat !== '網球裝備/用品店') &&
+        (!onlyNear || getQaProximity(p) === '行程附近')
+      );
+      const matches = q ? pool.filter(p => `${p.name} ${p.area} ${p.note} ${p.cat} ${getQaProximity(p)}`.toLowerCase().includes(q)) : pool;
+      matches.sort((a, b) => {
+        const aName = String(a.name).toLowerCase();
+        const bName = String(b.name).toLowerCase();
+        const aRank = !q ? 0 : (aName.startsWith(q) ? 0 : (aName.includes(q) ? 1 : 2));
+        const bRank = !q ? 0 : (bName.startsWith(q) ? 0 : (bName.includes(q) ? 1 : 2));
+        if (aRank !== bRank) return aRank - bRank;
+        return (Number(b.rating) || 0) - (Number(a.rating) || 0);
+      });
+      if (!matches.length) {
+        box.innerHTML = '<div class="px-3 py-2 text-xs text-slate-400">找不到符合的餐廳，可直接輸入自訂名稱</div>';
+        box.classList.remove('hidden');
+        return;
+      }
+      const qaHdr = `<div class="sticky top-0 z-10 px-3 py-1.5 bg-slate-50 border-b border-slate-200 text-[11px] text-slate-600 flex items-center justify-between"><span>顯示 ${matches.length} 間候選（共收錄 ${PLACES.length} 筆）</span><span>${onlyNear ? '僅附近' : '全部區域'}${incTennis ? ' · 含網球店' : ''}</span></div>`;
+      box.innerHTML = qaHdr + matches.map((p, idx) => `
+        <button type="button" data-qa-suggest="${escapeHTML(p.name)}" class="w-full text-left px-3 py-2 hover:bg-amber-50 flex items-center justify-between gap-2 transition-colors ${idx === 0 ? 'bg-amber-100/70' : ''}">
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-navy truncate">${escapeHTML(p.name)}</div>
+            <div class="text-[11px] text-slate-500 truncate">[${escapeHTML(getQaProximity(p))}] ${escapeHTML(p.cat)} · ${escapeHTML(p.area)} · ${escapeHTML(p.note)}</div>
+          </div>
+          <span class="shrink-0 text-xs font-medium text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">★ ${Number(p.rating).toFixed(1)}</span>
+        </button>
+      `).join('');
+      box.classList.remove('hidden');
+      box.querySelectorAll('[data-qa-suggest]').forEach(btn => {
+        btn.addEventListener('mousedown', ev => {
+          ev.preventDefault();
+          ev.stopPropagation();
+        });
+        btn.addEventListener('click', ev => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          textEl.value = btn.dataset.qaSuggest;
+          box.classList.add('hidden');
+          updateClosedWarnBox('qa-closed-warning', textEl.value, typeEl.value);
+          textEl.focus();
+        });
+      });
+    }
+
+    function renderEeSuggestBox(forceAll = false) {
+      const box = document.getElementById('ee-suggest-box');
+      const typeEl = document.getElementById('ee-type');
+      const textEl = document.getElementById('ee-text');
+      const nearChk = document.getElementById('ee-near-only');
+      const tennisChk = document.getElementById('ee-include-tennis');
+      if (!box || !typeEl || !textEl) return;
+      if (typeEl.value !== '餐廳') {
+        box.classList.add('hidden');
+        return;
+      }
+      const q = forceAll ? '' : (textEl.value || '').trim().toLowerCase();
+      const onlyNear = Boolean(nearChk && nearChk.checked);
+      const incTennis = Boolean(tennisChk && tennisChk.checked);
+      const pool = PLACES.filter(p =>
+        (incTennis || p.cat !== '網球裝備/用品店') &&
+        (!onlyNear || getQaProximity(p) === '行程附近')
+      );
+      const matches = q ? pool.filter(p => `${p.name} ${p.area} ${p.note} ${p.cat} ${getQaProximity(p)}`.toLowerCase().includes(q)) : pool;
+      matches.sort((a, b) => {
+        const aName = String(a.name).toLowerCase();
+        const bName = String(b.name).toLowerCase();
+        const aRank = !q ? 0 : (aName.startsWith(q) ? 0 : (aName.includes(q) ? 1 : 2));
+        const bRank = !q ? 0 : (bName.startsWith(q) ? 0 : (bName.includes(q) ? 1 : 2));
+        if (aRank !== bRank) return aRank - bRank;
+        return (Number(b.rating) || 0) - (Number(a.rating) || 0);
+      });
+      if (!matches.length) {
+        box.innerHTML = '<div class="px-3 py-2 text-xs text-slate-400">找不到符合的餐廳，可直接輸入自訂名稱</div>';
+        box.classList.remove('hidden');
+        return;
+      }
+      const eeHdr = `<div class="sticky top-0 z-10 px-3 py-1.5 bg-slate-50 border-b border-slate-200 text-[11px] text-slate-600 flex items-center justify-between"><span>顯示 ${matches.length} 間候選（共收錄 ${PLACES.length} 筆）</span><span>${onlyNear ? '僅附近' : '全部區域'}${incTennis ? ' · 含網球店' : ''}</span></div>`;
+      box.innerHTML = eeHdr + matches.map((p, idx) => `
+        <button type="button" data-ee-suggest="${escapeHTML(p.name)}" class="w-full text-left px-3 py-2 hover:bg-amber-50 flex items-center justify-between gap-2 transition-colors ${idx === 0 ? 'bg-amber-100/70' : ''}">
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-navy truncate">${escapeHTML(p.name)}</div>
+            <div class="text-[11px] text-slate-500 truncate">[${escapeHTML(getQaProximity(p))}] ${escapeHTML(p.cat)} · ${escapeHTML(p.area)} · ${escapeHTML(p.note)}</div>
+          </div>
+          <span class="shrink-0 text-xs font-medium text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">★ ${Number(p.rating).toFixed(1)}</span>
+        </button>
+      `).join('');
+      box.classList.remove('hidden');
+      box.querySelectorAll('[data-ee-suggest]').forEach(btn => {
+        btn.addEventListener('mousedown', ev => {
+          ev.preventDefault();
+          ev.stopPropagation();
+        });
+        btn.addEventListener('click', ev => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          textEl.value = btn.dataset.eeSuggest;
+          box.classList.add('hidden');
+          updateClosedWarnBox('ee-closed-warning', textEl.value, typeEl.value);
+          textEl.focus();
+        });
+      });
+    }
+
+    function renderPiSplitRows() {
+      const wrap = document.getElementById('pi-exp-split-rows');
+      if (!wrap || !Array.isArray(sharedPeople)) return;
+      if (!sharedPeople.length) {
+        wrap.innerHTML = '<div class="text-[11px] text-slate-400">尚無旅伴成員</div>';
+        return;
+      }
+      const mode = document.getElementById('pi-exp-split-mode')?.value || 'equal';
+      const amount = Math.max(0, Number(document.getElementById('pi-exp-amount')?.value) || 0);
+      if (!Array.isArray(window._piSplitPeople) || !window._piSplitPeople.length) {
+        window._piSplitPeople = [...sharedPeople];
+      }
+      const activeSet = new Set(window._piSplitPeople);
+      const count = Math.max(1, window._piSplitPeople.length);
+      const each = amount / count;
+      const defRatio = (100 / count).toFixed(1);
+      wrap.innerHTML = sharedPeople.map(name => {
+        const checked = activeSet.has(name);
+        const right = mode === 'equal'
+          ? `<span class="text-[11px] ${checked ? 'text-emerald-700 font-semibold' : 'text-slate-400'}">${checked ? ('均分 ' + each.toFixed(2)) : '不參與'}</span>`
+          : `<input type="number" min="0" step="0.01" data-person="${escapeHTML(name)}" value="${checked ? (mode === 'ratio' ? defRatio : each.toFixed(2)) : '0'}" ${checked ? '' : 'disabled'} class="pi-split-val w-24 px-2 py-0.5 rounded border border-slate-300 bg-white text-right text-xs" />`;
+        return `<div class="flex items-center justify-between gap-2"><label class="inline-flex items-center gap-1.5 text-xs cursor-pointer"><input type="checkbox" class="pi-split-check rounded" data-person="${escapeHTML(name)}" ${checked ? 'checked' : ''} /><span>${escapeHTML(name)}</span></label>${right}</div>`;
+      }).join('');
+      wrap.querySelectorAll('.pi-split-check').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const picked = [...wrap.querySelectorAll('.pi-split-check')].filter(c => c.checked).map(c => c.dataset.person);
+          if (!picked.length) { chk.checked = true; showToast('至少需保留 1 位參與分攤'); return; }
+          window._piSplitPeople = picked;
+          renderPiSplitRows();
+        });
+      });
+    }
+
+    const _origSetPiMode = setPiExpenseMode;
+    setPiExpenseMode = function(mode) {
+      _origSetPiMode(mode);
+      const splitWrap = document.getElementById('pi-shared-split-wrap');
+      if (splitWrap) {
+        splitWrap.classList.toggle('hidden', _piExpenseMode !== 'shared');
+        if (_piExpenseMode === 'shared') {
+          window._piSplitPeople = [...sharedPeople];
+          renderPiSplitRows();
+        }
+      }
+    };
+
+    let _qaTarget = null, _qaSlot = null;
+    function openQuickAddModal(dayItem, slotKey) {
+      _qaTarget = dayItem; _qaSlot = slotKey;
+      document.getElementById('qa-title').textContent = `＋ 加一條到此${slotKey === 'eveningItems' ? '晚上' : '白天'}（${dayItem.day}）`;
+      document.getElementById('qa-type').value = '餐廳';
+      document.getElementById('qa-text').value = '';
+      document.getElementById('qa-toggle-suggest').classList.remove('hidden');
+      document.getElementById('qa-suggest-box').classList.add('hidden');
+      updateClosedWarnBox('qa-closed-warning', '', '餐廳');
+      const m = document.getElementById('quick-add-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeQuickAddModal() {
+      const m = document.getElementById('quick-add-modal'); m.classList.add('hidden'); m.classList.remove('flex');
+      document.getElementById('qa-suggest-box')?.classList.add('hidden');
+    }
+
+    let _eeState = null;
+    function openEntryEditModal(dayId, slotKey, eid) {
+      if (PREVIEW_MODE) { showToast('瀏覽模式已鎖定行程修改'); return; }
+      const srcDay = itineraryItems.find(x => String(x.id) === String(dayId));
+      const cur = srcDay?.[slotKey]?.find(e => String(e.id) === String(eid));
+      if (!srcDay || !cur) return;
+      _eeState = { dayId: srcDay.id, slotKey, eid: cur.id };
+      const daySel = document.getElementById('ee-day');
+      daySel.innerHTML = itineraryItems.map(d => `<option value="${escapeHTML(d.id)}">${escapeHTML(d.day)} · ${escapeHTML(d.date)}</option>`).join('');
+      daySel.value = srcDay.id;
+      document.getElementById('ee-slot').value = slotKey;
+      document.getElementById('ee-type').value = cur.type || '備註';
+      document.getElementById('ee-text').value = cur.text || '';
+      const isRest = (cur.type || '') === '餐廳';
+      document.getElementById('ee-toggle-suggest')?.classList.toggle('hidden', !isRest);
+      document.getElementById('ee-near-only-wrap')?.classList.toggle('hidden', !isRest);
+      document.getElementById('ee-suggest-box')?.classList.add('hidden');
+      updateClosedWarnBox('ee-closed-warning', cur.text || '', cur.type || '備註');
+      const m = document.getElementById('entry-edit-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEntryEditModal() {
+      const m = document.getElementById('entry-edit-modal'); m.classList.add('hidden'); m.classList.remove('flex');
+      document.getElementById('ee-suggest-box')?.classList.add('hidden');
+      _eeState = null;
+    }
+
+    document.addEventListener('change', e => {
+      if (!e.target) return;
+      const id = e.target.id;
+      if (id === 'qa-type') {
+        const isRest = e.target.value === '餐廳';
+        document.getElementById('qa-toggle-suggest')?.classList.toggle('hidden', !isRest);
+        if (!isRest) document.getElementById('qa-suggest-box')?.classList.add('hidden');
+        updateClosedWarnBox('qa-closed-warning', document.getElementById('qa-text')?.value, e.target.value);
+      } else if (id === 'qa-near-only' || id === 'qa-include-tennis') {
+        renderQaSuggestBox(true);
+      } else if (id === 'ee-type') {
+        const isRest = e.target.value === '餐廳';
+        document.getElementById('ee-toggle-suggest')?.classList.toggle('hidden', !isRest);
+        document.getElementById('ee-near-only-wrap')?.classList.toggle('hidden', !isRest);
+        if (!isRest) document.getElementById('ee-suggest-box')?.classList.add('hidden');
+        updateClosedWarnBox('ee-closed-warning', document.getElementById('ee-text')?.value, e.target.value);
+      } else if (id === 'ee-near-only' || id === 'ee-include-tennis') {
+        renderEeSuggestBox(true);
+      } else if (id === 'ad-date-preset') {
+        const dInp = document.getElementById('ad-date');
+        if (!dInp) return;
+        if (e.target.value === '__custom__') { dInp.classList.remove('hidden'); dInp.value = ''; dInp.focus(); }
+        else { dInp.classList.add('hidden'); dInp.value = e.target.value; }
+      } else if (id === 'pi-exp-split-mode') {
+        renderPiSplitRows();
+      }
+    });
+
+    document.addEventListener('input', e => {
+      if (!e.target) return;
+      if (e.target.id === 'qa-text') {
+        renderQaSuggestBox(false);
+        updateClosedWarnBox('qa-closed-warning', e.target.value, document.getElementById('qa-type')?.value);
+      } else if (e.target.id === 'ee-text') {
+        renderEeSuggestBox(false);
+        updateClosedWarnBox('ee-closed-warning', e.target.value, document.getElementById('ee-type')?.value);
+      } else if (e.target.id === 'pi-exp-amount' && (document.getElementById('pi-exp-split-mode')?.value === 'equal')) {
+        renderPiSplitRows();
+      }
+    });
+
+    document.addEventListener('click', e => {
+      const t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      if (t.closest('#qa-toggle-suggest')) {
+        const box = document.getElementById('qa-suggest-box');
+        if (box && !box.classList.contains('hidden')) box.classList.add('hidden');
+        else renderQaSuggestBox(true);
+        return;
+      }
+      if (t.closest('#ee-toggle-suggest')) {
+        const box = document.getElementById('ee-suggest-box');
+        if (box && !box.classList.contains('hidden')) box.classList.add('hidden');
+        else renderEeSuggestBox(true);
+        return;
+      }
+      // 點擊下拉選單外部時關閉
+      ['qa-suggest-box', 'ee-suggest-box'].forEach(bid => {
+        const b = document.getElementById(bid);
+        if (b && !b.classList.contains('hidden') && !t.closest('#' + bid) && !t.closest('#qa-text') && !t.closest('#ee-text')) {
+          const openTs = Number(b.dataset.openTs || '0');
+          if (Date.now() - openTs > 120) b.classList.add('hidden');
+        }
+      });
+      if (t.closest('#qa-close') || t.closest('#qa-cancel') || e.target.id === 'quick-add-modal') closeQuickAddModal();
+      if (t.closest('#qa-confirm') && _qaTarget) {
+        const btn = t.closest('#qa-confirm');
+        if (btn.dataset.submitting === '1') return;
+        const text = document.getElementById('qa-text').value.trim();
+        if (!text) return;
+        btn.dataset.submitting = '1';
+        const type = document.getElementById('qa-type').value;
+        const warn = (type === '餐廳' || findMatchingPlace(text)) ? getClosedWarningForPlace(text) : null;
+        if (warn && !confirm(`⚠️ 營業提醒：${warn.placeName}（${warn.closed}）。仍要加入此行程嗎？`)) {
+          btn.dataset.submitting = '0';
+          return;
+        }
+        const targetDay = _qaTarget;
+        const targetSlot = _qaSlot;
+        targetDay[targetSlot] = [...(targetDay[targetSlot] || []), { id: 'e_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), type, text }];
+        closeQuickAddModal();
+        persistDay(targetDay, '已新增行程').finally(() => { btn.dataset.submitting = '0'; });
+        return;
+      }
+      if (t.closest('#ee-close') || t.closest('#ee-cancel') || e.target.id === 'entry-edit-modal') closeEntryEditModal();
+      if (t.closest('#open-add-day-btn')) {
+        if (PREVIEW_MODE) { showToast('瀏覽模式已鎖定行程修改'); return; }
+        document.getElementById('ad-day').value = `Day ${itineraryItems.length + 1}`;
+        const p = document.getElementById('ad-date-preset');
+        const d = document.getElementById('ad-date');
+        if (p && d) { p.value = '3月9日'; d.classList.add('hidden'); d.value = '3月9日'; }
+        document.getElementById('ad-title').value = '';
+        document.getElementById('ad-badge').value = '';
+        const m = document.getElementById('add-day-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+      }
+      if (t.closest('#ad-close') || t.closest('#ad-cancel') || e.target.id === 'add-day-modal') {
+        const m = document.getElementById('add-day-modal'); m.classList.add('hidden'); m.classList.remove('flex');
+      }
+    });
+
+    document.addEventListener('submit', e => {
+      if (e.target.id === 'ee-form' && _eeState) {
+        e.preventDefault();
+        const srcDay = itineraryItems.find(x => String(x.id) === String(_eeState.dayId));
+        const targetDayId = document.getElementById('ee-day').value;
+        const targetSlot = document.getElementById('ee-slot').value;
+        const dstDay = itineraryItems.find(x => String(x.id) === String(targetDayId));
+        if (!srcDay || !dstDay) return;
+        const idx = srcDay[_eeState.slotKey].findIndex(x => String(x.id) === String(_eeState.eid));
+        if (idx === -1) return;
+        const newType = document.getElementById('ee-type').value;
+        const newText = document.getElementById('ee-text').value.trim();
+        const warn = (newType === '餐廳' || findMatchingPlace(newText)) ? getClosedWarningForPlace(newText) : null;
+        if (warn && !confirm(`⚠️ 營業提醒：${warn.placeName}（${warn.closed}）。仍要儲存此修改嗎？`)) return;
+        const updated = { ...srcDay[_eeState.slotKey][idx], type: newType, text: newText };
+        if (String(srcDay.id) === String(dstDay.id) && _eeState.slotKey === targetSlot) {
+          srcDay[_eeState.slotKey][idx] = updated; closeEntryEditModal(); persistDay(srcDay, '已更新行程');
+        } else {
+          srcDay[_eeState.slotKey].splice(idx, 1); dstDay[targetSlot].push(updated); closeEntryEditModal(); persistDay(dstDay, '已搬移行程');
+        }
+      }
+      if (e.target.id === 'add-day-form') {
+        e.preventDefault();
+        const pVal = document.getElementById('ad-date-preset')?.value || '';
+        const dVal = document.getElementById('ad-date')?.value.trim() || '';
+        const finalDate = (pVal && pVal !== '__custom__') ? pVal : (dVal || '自訂日期');
+        const newDay = { id: 'itin_' + Date.now(), day: document.getElementById('ad-day').value.trim(), date: finalDate, title: document.getElementById('ad-title').value.trim(), badge: document.getElementById('ad-badge').value.trim(), morningItems: [], eveningItems: [] };
+        itineraryItems.push(newDay);
+        document.getElementById('add-day-modal').classList.add('hidden');
+        document.getElementById('add-day-modal').classList.remove('flex');
+        persistDay(newDay, `已新增 ${newDay.day}`);
+      }
+    });
+
+    // 初始化
+    applyFontScale(currentFontScale, false);
+    applyDarkMode(localStorage.getItem('jp_trip_dark_mode_v1') !== '0', false);
+    applyPreviewMode(PREVIEW_MODE, false);
+    updateIdentityUI();
+    renderItinerary(); renderDirectory(); renderTennis(); renderTea(); renderChecklist();
+    renderSharedPeople(); renderSharedExpenses(); renderExpenses(); renderEmergency();
+
+    loadItinerary(true);
+    loadChecklist(true);
+    loadSharedExpenses(true);
+    loadRatings(true);
+    setInterval(() => { loadItinerary(true); loadChecklist(true); loadSharedExpenses(true); loadRatings(true); }, 15000);
+
+    if (!activeUser) setTimeout(() => openIdentityModal(true), 150);
+  </script>
+
+  <!-- 領取身分組 Modal -->
+  <div id="identity-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md p-5 space-y-4">
+      <div class="flex items-start justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-navy">👋 歡迎！請先領取你的身分組</h3>
+          <p class="text-xs text-slate-500 mt-1">領取後，你的名字會自動出現在評分列表與分帳紀錄中，後續更新也會直接顯示你的名字。</p>
+        </div>
+        <button type="button" id="identity-close-btn" class="text-slate-400 hover:text-slate-700 text-lg leading-none hidden">✕</button>
+      </div>
+      <div class="space-y-2">
+        <div class="text-xs font-semibold text-slate-600">快速選擇或刪除旅伴身分：</div>
+        <div id="identity-preset-grid" class="grid grid-cols-2 gap-2"></div>
+      </div>
+      <form id="identity-custom-form" class="pt-2 border-t border-slate-100 space-y-2">
+        <label for="identity-custom-input" class="block text-xs font-semibold text-slate-600">或輸入新名字領取新身分：</label>
+        <div class="flex gap-2">
+          <input id="identity-custom-input" type="text" maxlength="20" placeholder="例如：小華 / Kevin" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-navy text-white text-sm font-semibold hover:opacity-90">領取</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 快速新增單條行程 Modal（含餐廳關鍵字搜尋） -->
+  <div id="quick-add-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md p-4 space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <h3 id="qa-title" class="text-sm font-bold text-navy">＋ 加一條到此白天</h3>
+        <button type="button" id="qa-close" class="text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-500 mb-1">類別</label>
+        <select id="qa-type" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+          <option value="餐廳">🍽️ 餐廳</option>
+          <option value="交通">🚇 交通</option>
+          <option value="景點">📍 景點</option>
+          <option value="活動">⛷️/🎤 活動</option>
+          <option value="備註">⚠️ 備註</option>
+        </select>
+      </div>
+      <div class="relative">
+        <div class="flex items-center justify-between mb-1">
+          <label class="text-xs text-slate-500">項目內容（選「餐廳」可打字搜尋）</label>
+          <div class="inline-flex items-center gap-2 text-[11px] font-medium">
+            <label class="inline-flex items-center gap-1 text-emerald-700 cursor-pointer"><input id="qa-near-only" type="checkbox" class="rounded" /> 只看行程附近</label>
+            <label class="inline-flex items-center gap-1 text-amber-800 cursor-pointer"><input id="qa-include-tennis" type="checkbox" class="rounded" /> 含網球店</label>
+          </div>
+        </div>
+        <div class="flex gap-1.5">
+          <input id="qa-text" type="text" autocomplete="off" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" placeholder="打字搜尋餐廳或輸入自訂內容" />
+          <button type="button" id="qa-toggle-suggest" class="px-2.5 py-2 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs font-semibold shrink-0">▾</button>
+        </div>
+        <div id="qa-suggest-box" class="hidden absolute left-0 right-0 top-full mt-1 z-50 max-h-64 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl divide-y divide-slate-100"></div>
+      </div>
+      <div id="qa-closed-warning" class="hidden rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-950"></div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" id="qa-cancel" class="px-3.5 py-1.5 rounded-xl border border-slate-300 text-sm">取消</button>
+        <button type="button" id="qa-confirm" class="px-4 py-1.5 rounded-xl bg-navy text-white text-sm font-semibold">加入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 餐廳／店家資訊彈窗（含直接記帳） -->
+  <div id="place-info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md p-5 space-y-3.5">
+      <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-2.5">
+        <div>
+          <span id="pi-badge" class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900">餐廳資訊</span>
+          <h3 id="pi-title" class="text-base font-bold text-navy mt-1">店名</h3>
+          <p id="pi-sub" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" id="pi-close" class="text-slate-400 hover:text-slate-700 text-lg leading-none">✕</button>
+      </div>
+      <div id="pi-body" class="space-y-2 text-sm text-slate-700"></div>
+      <div class="rounded-xl border border-emerald-200/80 bg-emerald-50/50 p-3 space-y-2.5 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-navy">💰 直接記帳</span>
+          <div class="inline-flex rounded-lg border border-slate-300 bg-white overflow-hidden">
+            <button type="button" id="pi-mode-shared" class="px-2 py-0.5 font-medium text-slate-600">共用分帳</button>
+            <button type="button" id="pi-mode-personal" class="px-2 py-0.5 font-semibold bg-navy text-white">個人本機</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div><label class="block text-[11px] text-slate-500 mb-0.5">金額</label><input id="pi-exp-amount" type="number" min="0.01" step="0.01" placeholder="0" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" /></div>
+          <div><label class="block text-[11px] text-slate-500 mb-0.5">幣別</label><select id="pi-exp-currency" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm"><option value="JPY">JPY</option><option value="TWD">TWD</option></select></div>
+          <div id="pi-payer-wrap" class="hidden"><label class="block text-[11px] text-slate-500 mb-0.5">付款人</label><select id="pi-exp-payer" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm"></select></div>
+          <div id="pi-paymethod-wrap"><label class="block text-[11px] text-slate-500 mb-0.5">付款方式</label><select id="pi-exp-pay" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm"><option value="現金">現金</option><option value="Suica/IC">Suica/IC</option><option value="信用卡">信用卡</option></select></div>
+        </div>
+        <div id="pi-shared-split-wrap" class="hidden space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-500">分攤方式</span>
+            <select id="pi-exp-split-mode" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs">
+              <option value="equal">均分（可勾選參與者）</option>
+              <option value="ratio">比例分攤（%）</option>
+              <option value="amount">自訂每人金額</option>
+            </select>
+          </div>
+          <div id="pi-exp-split-rows" class="space-y-1"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="min-w-0"><label class="block text-[11px] text-slate-500 mb-0.5">日期</label><input id="pi-exp-date" type="date" class="block w-full min-w-0 max-w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs overflow-hidden" /></div>
+          <div class="min-w-0 flex items-end"><button type="button" id="pi-exp-submit" class="w-full min-w-0 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold whitespace-nowrap">＋ 儲存這筆花費</button></div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <button type="button" id="pi-jump-dir" class="px-3 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-navy">🔎 在美食清單定位</button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="pi-copy" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-700">複製名稱</button>
+          <a id="pi-maps" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-navy text-white text-xs font-semibold">📍 開啟地圖</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 編輯單條行程 Modal -->
+  <div id="entry-edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 p-4">
+    <form id="ee-form" class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md p-4 space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <h3 class="text-sm font-bold text-navy">✏️ 編輯行程項目</h3>
+        <button type="button" id="ee-close" class="text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <div><label class="block text-[11px] text-slate-500 mb-1">日期</label><select id="ee-day" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select></div>
+        <div><label class="block text-[11px] text-slate-500 mb-1">時段</label><select id="ee-slot" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"><option value="morningItems">白天</option><option value="eveningItems">晚上</option></select></div>
+        <div><label class="block text-[11px] text-slate-500 mb-1">類別</label><select id="ee-type" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"><option value="餐廳">🍽️ 餐廳</option><option value="交通">🚇 交通</option><option value="景點">📍 景點</option><option value="活動">⛷️/🎤 活動</option><option value="備註">⚠️ 備註</option></select></div>
+      </div>
+      <div class="relative">
+        <div class="flex items-center justify-between mb-1">
+          <label class="text-xs text-slate-500">項目內容</label>
+          <div id="ee-near-only-wrap" class="hidden inline-flex items-center gap-2 text-[11px] font-medium">
+            <label class="inline-flex items-center gap-1 text-emerald-700 cursor-pointer"><input id="ee-near-only" type="checkbox" class="rounded" /> 只看行程附近</label>
+            <label class="inline-flex items-center gap-1 text-amber-800 cursor-pointer"><input id="ee-include-tennis" type="checkbox" class="rounded" /> 含網球店</label>
+          </div>
+        </div>
+        <div class="flex gap-1.5">
+          <input id="ee-text" type="text" required autocomplete="off" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" placeholder="輸入內容，或選餐廳後搜尋候選" />
+          <button type="button" id="ee-toggle-suggest" class="hidden px-2.5 py-2 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs font-semibold shrink-0">▾</button>
+        </div>
+        <div id="ee-suggest-box" class="hidden absolute left-0 right-0 top-full mt-1 z-50 max-h-64 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl divide-y divide-slate-100"></div>
+      </div>
+      <div id="ee-closed-warning" class="hidden rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-950"></div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" id="ee-cancel" class="px-3.5 py-1.5 rounded-xl border border-slate-300 text-sm">取消</button>
+        <button type="submit" class="px-4 py-1.5 rounded-xl bg-navy text-white text-sm font-semibold">儲存修改</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ＋ 加一天 Modal -->
+  <div id="add-day-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 p-4">
+    <form id="add-day-form" class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-sm p-4 space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <h3 class="text-sm font-bold text-navy">＋ 新增一天行程</h3>
+        <button type="button" id="ad-close" class="text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+      <div class="space-y-2.5">
+        <div><label class="block text-[11px] text-slate-500 mb-1">天數名稱</label><input id="ad-day" type="text" required placeholder="Day 6" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+        <div>
+          <label for="ad-date-preset" class="block text-[11px] text-slate-500 mb-1">日期</label>
+          <select id="ad-date-preset" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-800">
+            <option value="3月4日">3月4日</option>
+            <option value="3月5日">3月5日</option>
+            <option value="3月6日">3月6日</option>
+            <option value="3月7日">3月7日</option>
+            <option value="3月8日">3月8日</option>
+            <option value="3月9日">3月9日</option>
+            <option value="3月10日">3月10日</option>
+            <option value="__custom__">自訂日期…</option>
+          </select>
+          <input id="ad-date" type="text" placeholder="例如：3月11日" class="hidden mt-2 w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div><label class="block text-[11px] text-slate-500 mb-1">當日標題</label><input id="ad-title" type="text" placeholder="例如：補逛採買日" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+        <div><label class="block text-[11px] text-slate-500 mb-1">標籤（選填）</label><input id="ad-badge" type="text" placeholder="例如：彈性安排" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" id="ad-cancel" class="px-3.5 py-1.5 rounded-xl border border-slate-300 text-sm">取消</button>
+        <button type="submit" class="px-4 py-1.5 rounded-xl bg-navy text-white text-sm font-semibold">新增這一天</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 字形大小調整面板 -->
+  <div id="font-scale-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/55 p-0 sm:p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl border border-slate-200 shadow-2xl w-full sm:max-w-sm p-5 pb-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <div>
+          <h3 class="text-base font-bold text-navy">字形大小調整</h3>
+          <p class="text-xs text-slate-500 mt-0.5">同步套用到全站排版，設定會記在此裝置</p>
+        </div>
+        <button type="button" id="font-scale-close-btn" class="w-9 h-9 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100 text-lg leading-none" aria-label="關閉">✕</button>
+      </div>
+      <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-center">
+        <div class="text-[11px] text-slate-500 mb-1">即時預覽</div>
+        <div class="text-sm font-semibold text-navy">去程 3/4 02:30 → 06:35｜回程 3/8 22:05 → 3/9 01:25</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="button" id="font-dec-btn" class="w-12 h-11 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-base font-bold text-navy shrink-0">A-</button>
+        <div class="flex-1 text-center">
+          <input id="font-scale-slider" type="range" min="85" max="135" step="5" value="100" class="w-full accent-amber-500 cursor-pointer" />
+          <div id="font-scale-value" class="text-xs font-bold text-navy mt-1">100%</div>
+        </div>
+        <button type="button" id="font-inc-btn" class="w-12 h-11 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-base font-bold text-navy shrink-0">A+</button>
+      </div>
+      <div class="grid grid-cols-4 gap-2">
+        <button type="button" data-font-preset="0.9" class="py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100">小<br><span class="text-[10px] opacity-75">90%</span></button>
+        <button type="button" data-font-preset="1" class="py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100">預設<br><span class="text-[10px] opacity-75">100%</span></button>
+        <button type="button" data-font-preset="1.15" class="py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100">大<br><span class="text-[10px] opacity-75">115%</span></button>
+        <button type="button" data-font-preset="1.3" class="py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100">特大<br><span class="text-[10px] opacity-75">130%</span></button>
+      </div>
+      <button type="button" id="font-scale-done-btn" class="w-full py-2.5 rounded-xl bg-navy text-white text-sm font-semibold">完成</button>
+    </div>
+  </div>
+</body>
+</html>
