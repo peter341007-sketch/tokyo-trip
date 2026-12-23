@@ -990,7 +990,8 @@
       closeIdentityModal();
       renderDirectory();
       renderChecklist();
-      await postPeople({ action: 'people_claim', name: cleaned, people: sharedPeople });
+      await postPeople({ action: 'people_claim', name: cleaned });
+      await loadPeople(true);
       showToast(`已同步領取／切換身分：${cleaned}`);
     }
 
@@ -1022,7 +1023,8 @@
       renderDirectory();
       renderChecklist();
       openIdentityModal(false);
-      await postPeople({ action: 'people_delete', name: target, people: sharedPeople });
+      await postPeople({ action: 'people_delete', name: target });
+      await loadPeople(true);
       showToast(`已同步刪除身分：${target}`);
     }
 
@@ -1031,6 +1033,7 @@
       const grid = document.getElementById('identity-preset-grid');
       const closeBtn = document.getElementById('identity-close-btn');
       if (!modal || !grid) return;
+      if (GAS_API) loadPeople(true);
       const members = getAllMembers();
       if (!members.length) {
         grid.innerHTML = `<div class="col-span-2 text-center text-xs text-slate-400 py-3 rounded-xl border border-dashed border-slate-300">目前尚無成員（已同步 ${sharedPeople.length} 人），請輸入名字領取</div>`;
@@ -2421,7 +2424,8 @@
       renderDirectory();
       renderChecklist();
       openIdentityModal(false);
-      await postPeople({ action: 'people_reset', names: all, people: [] });
+      await postPeople({ action: 'people_reset' });
+      await loadPeople(true);
       showToast('已同步清空全部身分組');
     });
     document.getElementById('identity-modal')?.addEventListener('click', e => { if (e.target.id === 'identity-modal') closeIdentityModal(); });
