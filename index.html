@@ -805,7 +805,7 @@
             const isLegacyDefault = cleanedSheet.length === 4 && cleanedSheet.every(n => LEGACY_DEFAULT.includes(n));
             if (!isLegacyDefault) {
               // 合併 Sheet 與本機已領取的身分，避免剛領取的名字被舊 Sheet 蓋掉
-              const merged = [...new Set([...cleanedSheet, ...sharedPeople, ...(activeUser ? [activeUser] : [])])].filter(n => !deletedPeopleSet.has(n));
+              const merged = [...new Set([...cleanedSheet, ...sharedPeople, ...(activeUser ? [activeUser] : [])])];
               sharedPeople = merged;
               sharedActivePeople = [...sharedPeople];
               localStorage.setItem(SHARED_PEOPLE_STORAGE_KEY, JSON.stringify(sharedPeople));
@@ -845,6 +845,58 @@
         return false;
       } finally {
         sharedExpenseBusy = false;
+      }
+    }
+
+    async function loadPeople(silent = false) {
+      if (!GAS_API) return;
+      try {
+        const res = await fetchWithTimeout(GAS_API + '?resource=people&t=' + Date.now(), { cache: 'no-store' }, 8000);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.ok) return;
+
+        const sheetDeleted = Array.isArray(data.deletedNames)
+          ? data.deletedNames.map(x => String(x).trim()).filter(Boolean)
+          : [];
+        deletedPeopleSet = new Set(sheetDeleted);
+        localStorage.setItem(DELETED_PEOPLE_KEY, JSON.stringify([...deletedPeopleSet]));
+
+        if (Array.isArray(data.people)) {
+          const sheetPeople = data.people
+            .map(x => String(x).trim())
+            .filter(n => n && !deletedPeopleSet.has(n));
+          sharedPeople = [...new Set(sheetPeople)];
+          sharedActivePeople = sharedActivePeople.filter(n => sharedPeople.includes(n));
+          if (!sharedActivePeople.length) sharedActivePeople = [...sharedPeople];
+          localStorage.setItem(SHARED_PEOPLE_STORAGE_KEY, JSON.stringify(sharedPeople));
+        }
+
+        if (activeUser && deletedPeopleSet.has(activeUser)) {
+          activeUser = '';
+          localStorage.removeItem(IDENTITY_KEY);
+        }
+
+        updateIdentityUI();
+        renderSharedPeople();
+        renderDirectory();
+        renderChecklist();
+      } catch (_) {}
+    }
+
+    async function postPeople(payload) {
+      if (!GAS_API) return true;
+      try {
+        const res = await fetchWithTimeout(GAS_API, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ ...payload, updated_by: activeUser || '旅伴' })
+        }, 15000);
+        const result = await res.json();
+        return Boolean(result && result.ok);
+      } catch (_) {
+        return false;
       }
     }
 
@@ -888,7 +940,7 @@
       });
     });
 
-    // ==================== 身分組領取、切換、清除、刪除與個人評分系統 ====================
+    // ==================== 身分組領取、切換、清除、刪除與 Google Sheet 同步 ====================
     const IDENTITY_KEY = 'jp_trip_active_user_v1';
     const USER_RATINGS_KEY = 'jp_trip_user_ratings_v1';
     const SHARED_PEOPLE_STORAGE_KEY = 'jp_shared_people_v3';
@@ -897,20 +949,17 @@
     let activeUser = (localStorage.getItem(IDENTITY_KEY) || '').trim();
     let userRatings = JSON.parse(localStorage.getItem(USER_RATINGS_KEY) || '{}');
     let deletedPeopleSet = new Set(JSON.parse(localStorage.getItem(DELETED_PEOPLE_KEY) || '[]'));
-    const LEGACY_PEOPLE_SET = new Set(['Chien', 'Mandy', 'Finn', 'Edward']);
     let _initPeople = JSON.parse(localStorage.getItem(SHARED_PEOPLE_STORAGE_KEY) || 'null') || [];
-    if (Array.isArray(_initPeople) && _initPeople.length === 4 && _initPeople.every(n => LEGACY_PEOPLE_SET.has(n))) {
-      _initPeople = [];
-      localStorage.setItem(SHARED_PEOPLE_STORAGE_KEY, JSON.stringify([]));
-    }
-    let sharedPeople = (Array.isArray(_initPeople) ? _initPeople : []).filter(n => !deletedPeopleSet.has(n));
+    let sharedPeople = (Array.isArray(_initPeople) ? _initPeople : [])
+      .map(n => String(n).trim())
+      .filter(n => n && !deletedPeopleSet.has(n));
     let sharedActivePeople = [...sharedPeople];
     let _identityGridBound = false;
 
     function getAllMembers() {
       const set = new Set([...sharedPeople]);
-      if (activeUser) set.add(activeUser);
-      return [...set].filter(n => !deletedPeopleSet.has(n));
+      if (activeUser && !deletedPeopleSet.has(activeUser)) set.add(activeUser);
+      return [...set];
     }
 
     function updateIdentityUI() {
@@ -922,7 +971,7 @@
       if (payerSel && activeUser && [...payerSel.options].some(o => o.value === activeUser)) payerSel.value = activeUser;
     }
 
-    function claimIdentity(name) {
+    async function claimIdentity(name) {
       const cleaned = String(name || '').trim();
       if (!cleaned) { showToast('請輸入有效名字'); return; }
       deletedPeopleSet.delete(cleaned);
@@ -934,7 +983,6 @@
         sharedActivePeople = [...sharedPeople];
         localStorage.setItem(SHARED_PEOPLE_STORAGE_KEY, JSON.stringify(sharedPeople));
         renderSharedPeople();
-        postSharedExpense({ action: 'people_save', people: sharedPeople });
       }
       const inp = document.getElementById('identity-custom-input');
       if (inp) inp.value = '';
@@ -942,7 +990,8 @@
       closeIdentityModal();
       renderDirectory();
       renderChecklist();
-      showToast(`已切換／領取身分：${cleaned}`);
+      await postPeople({ action: 'people_claim', name: cleaned, people: sharedPeople });
+      showToast(`已同步領取／切換身分：${cleaned}`);
     }
 
     function clearActiveIdentity() {
@@ -952,13 +1001,13 @@
       renderDirectory();
       renderChecklist();
       openIdentityModal(false);
-      showToast('已清除目前身分，請重新領取');
+      showToast('已登出目前身分');
     }
 
-    function deleteIdentity(name) {
+    async function deleteIdentity(name) {
       const target = String(name || '').trim();
       if (!target) return;
-      if (!confirm(`確定要刪除身分「${target}」嗎？\n（會從分帳成員名單移除，歷史花費紀錄不會被刪除）`)) return;
+      if (!confirm(`確定要刪除身分「${target}」嗎？\n（會同步從共用成員名單移除，歷史花費紀錄不會被刪除）`)) return;
       deletedPeopleSet.add(target);
       localStorage.setItem(DELETED_PEOPLE_KEY, JSON.stringify([...deletedPeopleSet]));
       sharedPeople = sharedPeople.filter(n => n !== target);
@@ -973,8 +1022,8 @@
       renderDirectory();
       renderChecklist();
       openIdentityModal(false);
-      postSharedExpense({ action: 'people_save', people: sharedPeople });
-      showToast(`已刪除身分：${target}`);
+      await postPeople({ action: 'people_delete', name: target, people: sharedPeople });
+      showToast(`已同步刪除身分：${target}`);
     }
 
     function openIdentityModal(force = false) {
@@ -984,7 +1033,7 @@
       if (!modal || !grid) return;
       const members = getAllMembers();
       if (!members.length) {
-        grid.innerHTML = `<div class="col-span-2 text-center text-xs text-slate-400 py-3 rounded-xl border border-dashed border-slate-300">目前尚無成員，請直接在下方輸入名字領取身分</div>`;
+        grid.innerHTML = `<div class="col-span-2 text-center text-xs text-slate-400 py-3 rounded-xl border border-dashed border-slate-300">目前尚無成員（已同步 ${sharedPeople.length} 人），請輸入名字領取</div>`;
       } else {
         grid.innerHTML = members.map(m => {
           const isCurrent = m === activeUser;
@@ -2346,11 +2395,6 @@
       }
     });
 
-    document.getElementById('editor-name-btn')?.addEventListener('click', () => openIdentityModal(false));
-    document.getElementById('identity-close-btn')?.addEventListener('click', () => closeIdentityModal());
-    document.getElementById('identity-clear-btn')?.addEventListener('click', () => clearActiveIdentity());
-    document.getElementById('identity-modal')?.addEventListener('click', e => { if (e.target.id === 'identity-modal') closeIdentityModal(); });
-
     // 初始化
     applyFontScale(currentFontScale, false);
     applyDarkMode(localStorage.getItem('jp_trip_dark_mode_v1') !== '0', false);
@@ -2359,11 +2403,35 @@
     renderItinerary(); renderDirectory(); renderTennis(); renderTea(); renderChecklist();
     renderSharedPeople(); renderSharedExpenses(); renderExpenses(); renderEmergency();
 
+    document.getElementById('editor-name-btn')?.addEventListener('click', () => openIdentityModal(false));
+    document.getElementById('identity-close-btn')?.addEventListener('click', () => closeIdentityModal());
+    document.getElementById('identity-clear-btn')?.addEventListener('click', () => clearActiveIdentity());
+    document.getElementById('identity-reset-all-btn')?.addEventListener('click', async () => {
+      if (!confirm('確定要清空全部共用身分組名單嗎？（歷史花費紀錄不會被刪除）')) return;
+      const all = [...new Set([...sharedPeople, ...(activeUser ? [activeUser] : [])])];
+      all.forEach(n => deletedPeopleSet.add(n));
+      localStorage.setItem(DELETED_PEOPLE_KEY, JSON.stringify([...deletedPeopleSet]));
+      sharedPeople = [];
+      sharedActivePeople = [];
+      activeUser = '';
+      localStorage.setItem(SHARED_PEOPLE_STORAGE_KEY, JSON.stringify([]));
+      localStorage.removeItem(IDENTITY_KEY);
+      updateIdentityUI();
+      renderSharedPeople();
+      renderDirectory();
+      renderChecklist();
+      openIdentityModal(false);
+      await postPeople({ action: 'people_reset', names: all, people: [] });
+      showToast('已同步清空全部身分組');
+    });
+    document.getElementById('identity-modal')?.addEventListener('click', e => { if (e.target.id === 'identity-modal') closeIdentityModal(); });
+
     loadItinerary(true);
     loadChecklist(true);
     loadSharedExpenses(true);
+    loadPeople(true);
     loadRatings(true);
-    setInterval(() => { loadItinerary(true); loadChecklist(true); loadSharedExpenses(true); loadRatings(true); }, 15000);
+    setInterval(() => { loadItinerary(true); loadChecklist(true); loadSharedExpenses(true); loadPeople(true); loadRatings(true); }, 15000);
 
     if (!activeUser) setTimeout(() => openIdentityModal(true), 150);
   </script>
@@ -2385,7 +2453,10 @@
       <form id="identity-custom-form" class="pt-2 border-t border-slate-100 space-y-2">
         <div class="flex items-center justify-between">
           <label for="identity-custom-input" class="block text-xs font-semibold text-slate-600">或輸入新名字領取新身分：</label>
-          <button type="button" id="identity-clear-btn" class="text-xs text-rose-600 hover:underline font-medium">清除目前身分</button>
+          <div class="flex items-center gap-3">
+            <button type="button" id="identity-clear-btn" class="text-xs text-amber-600 hover:underline font-medium">登出目前身分</button>
+            <button type="button" id="identity-reset-all-btn" class="text-xs text-rose-600 hover:underline font-medium">清空全部身分</button>
+          </div>
         </div>
         <div class="flex gap-2">
           <input id="identity-custom-input" type="text" maxlength="20" placeholder="例如：小華 / Kevin" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
